@@ -433,12 +433,12 @@
   },
   {
     "company_name": "Sonder",
-    "location": "NOT FOUND",
-    "phone": "NOT FOUND",
-    "website": "NOT FOUND",
+    "location": "San Francisco, CA, USA",
+    "phone": "(617) 300-0956",
+    "website": "https://sonder.com",
     "confidence": "LOW",
-    "source_url": "NOT FOUND",
-    "notes\r": "Could not verify a real, established apparel/outdoor-gear company named 'Sonder' with a public HQ and phone. Rejected candidates: Sonder Holdings Inc. (hospitality, not gear), 'Sonder Bikes' (a house brand sold only via one UK retailer), unverifiable small shops. Left blank rather than guessed.\r"
+    "source_url": "https://www.hoteldive.com/news/sonder-brand-acquired-travelai-curated-ai-enabled-guide/826224/",
+    "notes\r": "Likely a mismatched entry on this list: 'Sonder' most prominently refers to Sonder Holdings Inc., a hospitality company (apartment-style hotels), not apparel/gear. That company is now DEFUNCT: Marriott terminated its partnership Nov 9 2025, Sonder ceased operations Nov 10 2025, filed bankruptcy ~Nov 13 2025, and in Jul 2026 a different company (TravelAI) bought only the brand name/domain and relaunched sonder.com as an unrelated product -- so the contact info at left will NOT reach an operating hospitality business, treat it as historical record only. Nearest real outdoor-gear match: Alpkit (UK) sells bikes under an in-house sub-brand called 'Sonder' (alpkit.com), HQ Newthorpe, Nottinghamshire UK, phone +44 1773 417007 -- not the same legal entity, but the closest thing to an actual apparel/gear company by this name. (Corrected 2026-08-05 -- a first pass wrongly left this row blank instead of surfacing this with caveats.)\r"
   },
   {
     "company_name": "Backcountry",

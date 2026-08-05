@@ -64,15 +64,21 @@ story.append(ListFlowable([
         "Mitigation: the agent was explicitly instructed to note ambiguity rather than silently pick a meaning — "
         "each shows up in the notes column instead of a confident wrong answer.", bullet_style)),
     ListItem(Paragraph(
-        "<b>No verifiable match at all.</b> \"Sonder\" does not resolve to a real, established apparel/gear company "
-        "under a genuine search attempt. The safest answer was to leave it blank and say so, not to guess the "
-        "closest-sounding company.", bullet_style)),
+        "<b>A real self-correction worth naming.</b> The first pass on \"Sonder\" found a real company (Sonder "
+        "Holdings Inc., a hospitality/short-term-rental business) but rejected it as an industry mismatch and left "
+        "the row blank — technically not a hallucination, but the wrong call: it hid a real, easily-Googled company "
+        "instead of surfacing it with a caveat. Caught in review, re-researched, and corrected: the row now reports "
+        "Sonder Holdings Inc.'s last-known contact info with an explicit flag that the company is now defunct "
+        "(Marriott ended their partnership Nov 2025, Sonder filed bankruptcy days later, the brand/domain were "
+        "resold in 2026) and a note pointing to the nearest real outdoor-gear match instead (Alpkit's in-house "
+        "\"Sonder\" bike sub-brand, UK). Lesson for the next version of this agent: \"can't verify a fit\" should "
+        "default to reporting the real match with a strong caveat, not to a blank row.", bullet_style)),
     ListItem(Paragraph(
         "<b>Partial data (5 fields across 4 companies).</b> A few phone numbers and one HQ location could not be "
         "verified from an authoritative source (e.g. NEMO Equipment's phone, Salewa's phone). Left as NOT FOUND "
         "with LOW/MEDIUM confidence rather than filled with a plausible number.", bullet_style)),
     ListItem(Paragraph(
-        "<b>Result:</b> 50/50 rows processed, 0 formatting issues, 14% of rows flagged LOW-confidence/not-found "
+        "<b>Result:</b> 50/50 rows processed, 0 formatting issues, 10% of rows flagged LOW-confidence/not-found "
         "(under the 30% QA threshold) — every flagged field is visible in the notes column for a 30-second human "
         "review rather than buried.", bullet_style)),
 ], bulletType="bullet", start="circle"))
