@@ -14,7 +14,7 @@ loudly on hallucination risk.
 | **Base** | The agent itself: reads company names, researches location/phone/website via grounded web search, writes an augmented spreadsheet | `src/augment.py`, `data/` |
 | **Challenge** | README (this file), a lightweight review UI, and the agent packaged as a reusable Claude Skill | `ui/`, `skills/ai-data-augmentor/` |
 | **Extra Challenge** | Serverless compute + a NoSQL-shaped store, deployed via IaC | `cf-worker/`, `infra/` (Cloudflare Workers + KV via Terraform) |
-| **Super-Extra Challenge** | One-shot replaced with a validate-and-retry loop; a real CI/CD pipeline; output served from Cloudflare's edge network (which doubles as the CDN tier) | `src/augment.py` (`--max-retries`), `.github/workflows/augment-qa.yml`, `cf-worker/` |
+| **Super-Extra Challenge** | One-shot replaced with a validate-and-retry loop *and* a genuine progressive-enrichment loop; a real CI/CD pipeline; output served from Cloudflare's edge network (which doubles as the CDN tier) | `src/augment.py` (`--max-retries`, `--enrich`), `.github/workflows/augment-qa.yml`, `cf-worker/` |
 
 ### Live
 
@@ -56,6 +56,10 @@ python src/augment.py --input data/starter-companies.csv --output data/augmented
 
 # QA-gate the result (non-zero exit = don't ship it):
 python src/qa.py data/augmented-companies.csv
+
+# Advance the progressive-enrichment loop one tier (needs your own key):
+export ANTHROPIC_API_KEY=sk-ant-...
+python src/augment.py --enrich --live --data data/augmented-companies.csv
 ```
 
 Open `data/augmented-companies.xlsx` for the formatted spreadsheet
@@ -82,6 +86,50 @@ naming exactly what's still unverified. If it's still not found after that,
 the row is honestly marked `NOT FOUND` rather than the agent inventing
 something plausible-sounding. Inventing a business's phone number is a worse
 failure than leaving a blank.
+
+### The progressive enrichment loop (`--enrich`)
+
+Follow-up from CAIO1 Class 6: I asked Jeremy live whether he'd consider
+looping the agent instead of just a scheduled task. His answer (transcript,
+~01:06:07): *"When I think of looping, I'm thinking of, you're telling the
+AI to go and improve on itself each time it iterates."* A scheduled run that
+just re-verifies location/phone/website doesn't really do that — those
+fields barely change, so most scheduled runs would be near-no-ops.
+
+`--enrich` mode makes each run add genuinely new ground instead. Every
+company carries an `enrichment_tier` (state lives in the CSV itself, so
+progress persists across runs without a separate database):
+
+| Tier | Adds | Fields |
+|---|---|---|
+| 1 | base research (already done) | `location`, `phone`, `website` |
+| 2 | contact info | `social_links` (official LinkedIn + Instagram) |
+| 3 | trading/ownership info | `is_public`, `stock_ticker`, `parent_company`, `employee_estimate` |
+| 4 | signal log (repeats every run) | `recent_news` (rolling, most-recent-3 log), `momentum` |
+
+Each scheduled run advances every company to its next tier; once a company
+reaches tier 4, subsequent runs keep refreshing the news/momentum log rather
+than sitting idle — that's the recursive, accumulating behavior Jeremy
+described, versus a flat repeat.
+
+**Deliberately not a "Buy/Sell/Hold" board.** `momentum` is a neutral,
+informational characterization of the latest news item (Positive / Neutral
+/ Negative) — not a trading recommendation, and this project won't generate
+one. Two reasons: an AI agent shouldn't be issuing investment advice, hedged
+or not; and most companies in this dataset are privately held (Patagonia,
+REI co-op, Arc'teryx, Osprey, Cotopaxi...) — there'd be nothing to trade on
+for the large majority of rows anyway.
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+python src/augment.py --enrich --live --data data/augmented-companies.csv
+```
+
+Tier 2 (contact info) is already seeded for all 50 companies in this repo —
+real, source-checked research (`data/research/tier2-social-links.json`,
+`scripts/seed_tier2_enrichment.py`), not simulated. Tiers 3-4 advance on the
+next `--enrich --live` run (locally, or automatically on the weekly
+scheduled CI run once `ANTHROPIC_API_KEY` is configured as a repo secret).
 
 ## Quality assurance / hallucination mitigation
 
@@ -146,13 +194,16 @@ in the same portfolio (Postmaster Pete's `pmp-qa-loop`) — same idea, reused.
 
 ```
 data/                   starter + augmented spreadsheets (csv/xlsx/json)
-src/augment.py          the agent (grounded lookup + retry loop)
+data/research/           source-checked research backing seeded enrichment tiers
+src/augment.py          the agent (grounded lookup + retry loop + --enrich progressive loop)
 src/qa.py               the QA gate (library + CLI)
+scripts/build_xlsx.py    rebuilds the formatted xlsx from the CSV
+scripts/seed_tier2_enrichment.py  one-time seed for tier-2 (contact info)
 ui/index.html           local filterable/sortable review UI
 cf-worker/               Cloudflare Worker (serverless + KV + edge/CDN)
 infra/                   Terraform (Cloudflare provider) for the above
 skills/ai-data-augmentor/  this pipeline packaged as a reusable Claude Skill
-.github/workflows/       CI/CD pipeline
+.github/workflows/       CI/CD pipeline (base research + progressive enrichment loop)
 reflection/reflection.pdf  the 1-page assignment reflection
 ```
 

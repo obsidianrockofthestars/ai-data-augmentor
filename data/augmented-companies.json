@@ -6,7 +6,16 @@
     "website": "https://www.patagonia.com",
     "confidence": "HIGH",
     "source_url": "https://www.patagonia.com/contact-us.html",
-    "notes\r": "\r"
+    "notes": "[tier2] LinkedIn also lists 'Patagonia Works' (parent holding co) and 'Patagonia Provisions' (food brand) as separate pages.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/patagonia_2; Instagram: @patagonia",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "The North Face",
@@ -15,7 +24,16 @@
     "website": "https://www.thenorthface.com",
     "confidence": "HIGH",
     "source_url": "https://www.thenorthface.com/help/contact-us.html",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/the-north-face; Instagram: @thenorthface",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "REI Co-op",
@@ -24,7 +42,16 @@
     "website": "https://www.rei.com",
     "confidence": "HIGH",
     "source_url": "https://www.rei.com/newsroom/contact-us",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/rei; Instagram: @rei",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Columbia Sportswear",
@@ -33,7 +60,16 @@
     "website": "https://www.columbia.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.bbb.org/us/or/portland/profile/retail-sportswear/columbia-sportswear-company-1296-69001089",
-    "notes\r": "\r"
+    "notes": "[tier2] Main handle references founding year, not 'columbiasportswear'.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/columbia-sportswear; Instagram: @columbia1938",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Arc'teryx",
@@ -42,7 +78,16 @@
     "website": "https://arcteryx.com",
     "confidence": "HIGH",
     "source_url": "https://arcteryx.com/us/en/help",
-    "notes\r": "\r"
+    "notes": "[tier2] Two plausible LinkedIn pages exist (arc-teryx vs arc'teryx-equipment-inc-); could not confirm which is primary.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/arc-teryx; Instagram: @arcteryx",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Cotopaxi",
@@ -51,7 +96,16 @@
     "website": "https://www.cotopaxi.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.bbb.org/us/ut/salt-lake-city/profile/online-retailer/cotopaxi-1166-90028226",
-    "notes\r": "\r"
+    "notes": "[tier2] Not independently confirmed via the company's own site.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/cotopaxi; Instagram: @cotopaxi",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Black Diamond Equipment",
@@ -60,7 +114,16 @@
     "website": "https://blackdiamondequipment.com",
     "confidence": "HIGH",
     "source_url": "https://blackdiamondequipment.com/pages/contact",
-    "notes\r": "\r"
+    "notes": "[tier2] Not to be confused with Black Diamond Group Inc (energy services, unrelated).",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/black-diamond-equipment; Instagram: @blackdiamond",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Marmot",
@@ -69,7 +132,16 @@
     "website": "https://www.marmot.com",
     "confidence": "HIGH",
     "source_url": "https://www.marmot.com/Support-Show?cfid=support",
-    "notes\r": "\r"
+    "notes": "[tier2] Owned by Newell Brands.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/marmot-mountain; Instagram: @marmot",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Mountain Hardwear",
@@ -78,7 +150,16 @@
     "website": "https://www.mountainhardwear.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.mountainhardwear.com/help-telephone.html",
-    "notes\r": "\r"
+    "notes": "[tier2] Not to be confused with unrelated 'Mountain Hardware' companies.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/mountain-hardwear; Instagram: @mountainhardwear",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Outdoor Research",
@@ -87,7 +168,16 @@
     "website": "https://www.outdoorresearch.com",
     "confidence": "HIGH",
     "source_url": "https://www.outdoorresearch.com/pages/contact",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/outdoor-research; Instagram: @outdoorresearch",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "prAna",
@@ -96,7 +186,16 @@
     "website": "https://www.prana.com",
     "confidence": "HIGH",
     "source_url": "https://www.bbb.org/us/ca/carlsbad/profile/yoga-supplies/prana-1126-15029448",
-    "notes\r": "\r"
+    "notes": "[tier2] Owned by Columbia Sportswear.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/prana-living; Instagram: @prana",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Kuhl",
@@ -105,16 +204,34 @@
     "website": "https://www.kuhl.com",
     "confidence": "HIGH",
     "source_url": "https://www.kuhl.com/contact/",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/kuhl-clothing-company; Instagram: @kuhl",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Fjallraven",
-    "location": "Örnsköldsvik, Sweden (global HQ)",
+    "location": "\u00d6rnsk\u00f6ldsvik, Sweden (global HQ)",
     "phone": "(855) 996-3746",
     "website": "https://www.fjallraven.com",
     "confidence": "HIGH",
     "source_url": "https://www.fjallraven.com/us/en-us/customer-service/contact/",
-    "notes\r": "North America office in Louisville, Colorado\r"
+    "notes": "North America office in Louisville, Colorado | [tier2] Regional accounts also exist (e.g. @fjallraven_na).",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/fjallraven; Instagram: @fjallravenofficial",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Osprey Packs",
@@ -123,7 +240,16 @@
     "website": "https://www.osprey.com",
     "confidence": "HIGH",
     "source_url": "https://www.osprey.com/contact-us",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/osprey-packs-inc-; Instagram: @ospreypacks",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Deuter",
@@ -132,7 +258,16 @@
     "website": "https://www.deuter.com/us-en",
     "confidence": "MEDIUM",
     "source_url": "https://outdoorindustry.org/press-release/deuter-ortovox-expand-u-s-footprint-with-new-boulder-headquarters/",
-    "notes\r": "Global parent Deuter Sport HQ is Gersthofen, Germany\r"
+    "notes": "Global parent Deuter Sport HQ is Gersthofen, Germany",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/deuter-backpacks; Instagram: @deuter",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Gregory Mountain Products",
@@ -141,7 +276,16 @@
     "website": "https://www.gregory.com",
     "confidence": "HIGH",
     "source_url": "https://www.gregory.com/about-us.html",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/gregory-mountain-products; Instagram: @gregorypacks",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Big Agnes",
@@ -150,7 +294,16 @@
     "website": "https://www.bigagnes.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.elliott.org/company-contacts/big-agnes-customer-service-contacts/",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/big-agnes-inc; Instagram: @bigagnes_",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "NEMO Equipment",
@@ -159,7 +312,16 @@
     "website": "https://www.nemoequipment.com",
     "confidence": "LOW",
     "source_url": "https://www.nemoequipment.com/pages/contact",
-    "notes\r": "Phone number could not be verified; flagged for manual follow-up\r"
+    "notes": "Phone number could not be verified; flagged for manual follow-up",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/nemo-equipment-inc.; Instagram: @nemoequipment",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Therm-a-Rest",
@@ -168,7 +330,16 @@
     "website": "https://www.thermarest.com",
     "confidence": "MEDIUM",
     "source_url": "https://en.wikipedia.org/wiki/Therm-a-Rest",
-    "notes\r": "\r"
+    "notes": "[tier2] No dedicated brand LinkedIn page found; owned by Cascade Designs, Inc. (which has its own page).",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: NOT FOUND; Instagram: @thermarest",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "MSR",
@@ -177,16 +348,34 @@
     "website": "https://www.msrgear.com",
     "confidence": "MEDIUM",
     "source_url": "https://en.wikipedia.org/wiki/Mountain_Safety_Research",
-    "notes\r": "Mountain Safety Research\r"
+    "notes": "Mountain Safety Research | [tier2] MSR = Mountain Safety Research (Cascade Designs); not the unrelated motocross brand MSR/Malcolm Smith Racing.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/msr---mountain-safety-research; Instagram: @msr_gear",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Salomon",
-    "location": "Épagny-Metz-Tessy, France (global HQ)",
+    "location": "\u00c9pagny-Metz-Tessy, France (global HQ)",
     "phone": "833-230-0292",
     "website": "https://www.salomon.com",
     "confidence": "MEDIUM",
     "source_url": "https://gethuman.com/phone-number/Salomon-Sports",
-    "notes\r": "US operations HQ: Ogden, Utah\r"
+    "notes": "US operations HQ: Ogden, Utah | [tier2] Amer Sports subsidiary; many sport-specific sub-accounts also exist.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/salomon; Instagram: @salomon",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Merrell",
@@ -195,7 +384,16 @@
     "website": "https://www.merrell.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.merrell.com/US/en/content?caid=contact-information-20200330",
-    "notes\r": "\r"
+    "notes": "[tier2] 'Merrell Twins' social accounts are an unrelated duo, not this brand.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/merrell; Instagram: @merrell",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Keen",
@@ -204,7 +402,16 @@
     "website": "https://www.keenfootwear.com",
     "confidence": "MEDIUM",
     "source_url": "https://keen-footwear.pissedconsumer.com/customer-service.html",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/keen; Instagram: @keen",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Vasque",
@@ -213,7 +420,16 @@
     "website": "https://vasqueboots.com",
     "confidence": "HIGH",
     "source_url": "https://vasqueboots.com/faq-frequently-asked-questions/",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/vasque-footwear; Instagram: @vasquefootwear",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "La Sportiva",
@@ -222,7 +438,16 @@
     "website": "https://www.lasportivausa.com",
     "confidence": "HIGH",
     "source_url": "https://www.lasportivausa.com/pages/about-us",
-    "notes\r": "Global HQ: Ziano di Fiemme, Italy\r"
+    "notes": "Global HQ: Ziano di Fiemme, Italy | [tier2] Global handle is the non-obvious '@lasportivagram'.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/la-sportiva; Instagram: @lasportivagram",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Scarpa",
@@ -231,7 +456,16 @@
     "website": "https://us.scarpa.com",
     "confidence": "MEDIUM",
     "source_url": "https://us.scarpa.com/pages/contact",
-    "notes\r": "Boulder, Colorado is the North America office\r"
+    "notes": "Boulder, Colorado is the North America office | [tier2] Moderate confidence on Instagram; no plain @scarpa handle found.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/scarpaspa; Instagram: @scarpa_world",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Hoka",
@@ -240,7 +474,16 @@
     "website": "https://www.hoka.com",
     "confidence": "HIGH",
     "source_url": "https://www.deckers.com/contact",
-    "notes\r": "\r"
+    "notes": "[tier2] Owned by Deckers Brands.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/hokaofficial; Instagram: @hoka",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Danner",
@@ -249,7 +492,16 @@
     "website": "https://www.danner.com",
     "confidence": "HIGH",
     "source_url": "https://support.danner.com/hc/en-us/p/contact",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/danner-boots; Instagram: @dannerboots",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Oboz Footwear",
@@ -258,7 +510,16 @@
     "website": "https://obozfootwear.com",
     "confidence": "HIGH",
     "source_url": "https://obozfootwear.com/pages/about-us",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/oboz-footwear; Instagram: @obozfootwear",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Smartwool",
@@ -267,7 +528,16 @@
     "website": "https://www.smartwool.com",
     "confidence": "HIGH",
     "source_url": "https://www.smartwool.com/en-us/pages/contact-us",
-    "notes\r": "\r"
+    "notes": "[tier2] Now 'Smartwool, a VF Company'.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/smartwool; Instagram: @smartwool",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Darn Tough",
@@ -276,7 +546,16 @@
     "website": "https://darntough.com",
     "confidence": "HIGH",
     "source_url": "https://darntough.com/pages/contact-us",
-    "notes\r": "\r"
+    "notes": "[tier2] Parent company Cabot Hosiery Mills.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/darn-tough-vermont; Instagram: @darntoughvermont",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Icebreaker",
@@ -285,7 +564,16 @@
     "website": "https://www.icebreaker.com",
     "confidence": "HIGH",
     "source_url": "https://na.icebreaker.com/en-us/pages/help",
-    "notes\r": "\r"
+    "notes": "[tier2] VF Corporation brand; several regional accounts exist, moderate confidence on which is flagship.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/icebreaker; Instagram: @icebreakernz",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Rab",
@@ -294,7 +582,16 @@
     "website": "https://rab.equipment",
     "confidence": "HIGH",
     "source_url": "https://equipuk.com/locations",
-    "notes\r": "\r"
+    "notes": "[tier2] Owned by Equip Outdoor Technologies. LinkedIn page not independently confirmed (blocked robots.txt) but consistent in search results.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/rab; Instagram: @rab.equipment",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Mountain Equipment",
@@ -303,7 +600,16 @@
     "website": "https://www.mountain-equipment.com",
     "confidence": "LOW",
     "source_url": "https://www.pissedconsumer.com/company/mountain-equipment/customer-service.html",
-    "notes\r": "Only found on a secondary/complaints directory, not the official site; treat as unverified\r"
+    "notes": "Only found on a secondary/complaints directory, not the official site; treat as unverified | [tier2] UK brand; not to be confused with Canadian retail co-op MEC.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/mountain-equipment; Instagram: @mountainequipment",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Helly Hansen",
@@ -312,7 +618,16 @@
     "website": "https://www.hellyhansen.com",
     "confidence": "HIGH",
     "source_url": "https://www.hellyhansen.com/our-offices",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/helly-hansen; Instagram: @hellyhansen",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Salewa",
@@ -321,7 +636,16 @@
     "website": "https://www.salewa.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.salewa.com/imprint",
-    "notes\r": "Phone number could not be verified; flagged for manual follow-up\r"
+    "notes": "Phone number could not be verified; flagged for manual follow-up | [tier2] Part of Oberalp Group.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/salewaofficial; Instagram: @salewa",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Mammut",
@@ -330,7 +654,16 @@
     "website": "https://www.mammut.com",
     "confidence": "HIGH",
     "source_url": "https://www.mammut.com/us/en/legal/legal-notice",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/mammut-sports-group-ag; Instagram: @mammut",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Ortovox",
@@ -339,7 +672,16 @@
     "website": "https://www.ortovox.com",
     "confidence": "HIGH",
     "source_url": "https://www.ortovox.com/us-en/imprint",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/ortovox-sportartikel-gmbh; Instagram: @ortovox",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Klean Kanteen",
@@ -348,7 +690,16 @@
     "website": "https://www.kleankanteen.com",
     "confidence": "HIGH",
     "source_url": "https://www.kleankanteen.com/pages/imprint",
-    "notes\r": "\r"
+    "notes": "",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/klean-kanteen; Instagram: @kleankanteen",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Hydro Flask",
@@ -357,7 +708,16 @@
     "website": "https://www.hydroflask.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.hydroflask.com/contact-us",
-    "notes\r": "\r"
+    "notes": "[tier2] LinkedIn corroborated via employee profiles, not a direct site footer link.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/hydro-flask; Instagram: @hydroflask",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Nalgene",
@@ -366,7 +726,16 @@
     "website": "https://nalgene.com",
     "confidence": "HIGH",
     "source_url": "https://nalgene.com/contact/",
-    "notes\r": "\r"
+    "notes": "[tier2] No dedicated official Nalgene LinkedIn page found (only old parent-company 'Nalge Nunc International').",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: NOT FOUND; Instagram: @nalgene",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "CamelBak",
@@ -375,7 +744,16 @@
     "website": "https://www.camelbak.com",
     "confidence": "MEDIUM",
     "source_url": "https://www.camelbak.com/contact",
-    "notes\r": "CamelBak (Vista Outdoor/Revelyst) announced Feb 2024 it was closing the Petaluma office; current HQ city is unconfirmed as of this run\r"
+    "notes": "CamelBak (Vista Outdoor/Revelyst) announced Feb 2024 it was closing the Petaluma office; current HQ city is unconfirmed as of this run",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/camelbak; Instagram: @camelbak",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Yeti",
@@ -384,7 +762,16 @@
     "website": "https://www.yeti.com",
     "confidence": "HIGH",
     "source_url": "https://www.yeti.com/contact-us.html",
-    "notes\r": "\r"
+    "notes": "[tier2] Two LinkedIn pages may represent the same company (yeti vs yeti-coolers); could not fully disambiguate.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/yeti; Instagram: @yeti",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Stanley (Stanley 1913)",
@@ -393,7 +780,16 @@
     "website": "https://www.stanley1913.com",
     "confidence": "HIGH",
     "source_url": "https://www.stanley1913.com/pages/contact",
-    "notes\r": "Name is ambiguous: this is the Stanley 1913 drinkware brand (PMI Worldwide), not Stanley Black & Decker's tool brand\r"
+    "notes": "Name is ambiguous: this is the Stanley 1913 drinkware brand (PMI Worldwide), not Stanley Black & Decker's tool brand | [tier2] Stanley 1913 drinkware brand (PMI Worldwide) -- not Stanley Black & Decker or Stanley Hotel.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/stanley-1913; Instagram: @stanley1913_brand",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Leatherman",
@@ -402,7 +798,16 @@
     "website": "https://www.leatherman.com",
     "confidence": "HIGH",
     "source_url": "https://www.leatherman.com/customerservice-contactus.html",
-    "notes\r": "\r"
+    "notes": "[tier2] A second LinkedIn page (leatherman-tool-group) may also be legitimate; could not confirm which is primary.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/leatherman; Instagram: @leathermantools",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Petzl",
@@ -411,7 +816,16 @@
     "website": "https://www.petzl.com",
     "confidence": "HIGH",
     "source_url": "https://www.petzl.com/FR/en/legal",
-    "notes\r": "US subsidiary Petzl America is HQ'd in Salt Lake City, UT, phone +1 801 926 1500\r"
+    "notes": "US subsidiary Petzl America is HQ'd in Salt Lake City, UT, phone +1 801 926 1500 | [tier2] Distinguished from 'Petzl America' and 'Petzl Distribution' pages.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/petzl; Instagram: @petzl_official",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Garmin",
@@ -420,7 +834,16 @@
     "website": "https://www.garmin.com",
     "confidence": "HIGH",
     "source_url": "https://www.bbb.org/us/ks/olathe/profile/global-positioning-systems/garmin-international-inc-0714-97061335",
-    "notes\r": "Primarily an electronics/GPS/wearables company; legal HQ is Schaffhausen, Switzerland, main US operating HQ is Olathe, KS\r"
+    "notes": "Primarily an electronics/GPS/wearables company; legal HQ is Schaffhausen, Switzerland, main US operating HQ is Olathe, KS | [tier2] Main global corporate accounts.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/garmin; Instagram: @garmin",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Suunto",
@@ -429,7 +852,16 @@
     "website": "https://www.suunto.com",
     "confidence": "HIGH",
     "source_url": "https://us.suunto.com/pages/suunto-head-office",
-    "notes\r": "Primarily a watch/dive-computer/electronics company that also sells outdoor sports gear\r"
+    "notes": "Primarily a watch/dive-computer/electronics company that also sells outdoor sports gear | [tier2] Main global corporate accounts.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/suunto-oy; Instagram: @suunto",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Sonder",
@@ -438,7 +870,16 @@
     "website": "https://sonder.com",
     "confidence": "LOW",
     "source_url": "https://www.hoteldive.com/news/sonder-brand-acquired-travelai-curated-ai-enabled-guide/826224/",
-    "notes\r": "Likely a mismatched entry on this list: 'Sonder' most prominently refers to Sonder Holdings Inc., a hospitality company (apartment-style hotels), not apparel/gear. That company is now DEFUNCT: Marriott terminated its partnership Nov 9 2025, Sonder ceased operations Nov 10 2025, filed bankruptcy ~Nov 13 2025, and in Jul 2026 a different company (TravelAI) bought only the brand name/domain and relaunched sonder.com as an unrelated product -- so the contact info at left will NOT reach an operating hospitality business, treat it as historical record only. Nearest real outdoor-gear match: Alpkit (UK) sells bikes under an in-house sub-brand called 'Sonder' (alpkit.com), HQ Newthorpe, Nottinghamshire UK, phone +44 1773 417007 -- not the same legal entity, but the closest thing to an actual apparel/gear company by this name. (Corrected 2026-08-05 -- a first pass wrongly left this row blank instead of surfacing this with caveats.)\r"
+    "notes": "Likely a mismatched entry on this list: 'Sonder' most prominently refers to Sonder Holdings Inc., a hospitality company (apartment-style hotels), not apparel/gear. That company is now DEFUNCT: Marriott terminated its partnership Nov 9 2025, Sonder ceased operations Nov 10 2025, filed bankruptcy ~Nov 13 2025, and in Jul 2026 a different company (TravelAI) bought only the brand name/domain and relaunched sonder.com as an unrelated product -- so the contact info at left will NOT reach an operating hospitality business, treat it as historical record only. Nearest real outdoor-gear match: Alpkit (UK) sells bikes under an in-house sub-brand called 'Sonder' (alpkit.com), HQ Newthorpe, Nottinghamshire UK, phone +44 1773 417007 -- not the same legal entity, but the closest thing to an actual apparel/gear company by this name. (Corrected 2026-08-05 -- a first pass wrongly left this row blank instead of surfacing this with caveats.) | [tier2] Closest outdoor-gear match is Sonder Bikes (Alpkit's cycling sub-brand, UK); no dedicated LinkedIn of its own, only parent Alpkit's. The unrelated 'Sonder Holdings Inc' hospitality company is NOT this.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: NOT FOUND; Instagram: @sonderbikes",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   },
   {
     "company_name": "Backcountry",
@@ -447,6 +888,15 @@
     "website": "https://www.backcountry.com",
     "confidence": "HIGH",
     "source_url": "https://www.backcountry.com/info/help-center",
-    "notes\r": ""
+    "notes": "[tier2] Instagram handle not independently confirmed via direct site fetch; a similar @backcountrycom account also exists.",
+    "enrichment_tier": "2",
+    "social_links": "LinkedIn: https://www.linkedin.com/company/backcountry; Instagram: @backcountry",
+    "is_public": "",
+    "stock_ticker": "",
+    "parent_company": "",
+    "employee_estimate": "",
+    "recent_news": "",
+    "momentum": "",
+    "last_enriched": "2026-08-05"
   }
 ]

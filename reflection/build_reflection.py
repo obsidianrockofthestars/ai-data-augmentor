@@ -83,5 +83,19 @@ story.append(ListFlowable([
         "review rather than buried.", bullet_style)),
 ], bulletType="bullet", start="circle"))
 
+story.append(Paragraph("Post-Submission: Acting on Class Feedback", h_style))
+story.append(Paragraph(
+    "Asked live in Class 6 whether the CI/CD loop should do more than a scheduled re-check. Jeremy's answer: "
+    "looping means telling the AI to improve on its own output each iteration, not just repeat the same check — "
+    "and a scheduled run that only re-verifies location/phone/website is close to a no-op, since those rarely "
+    "change. Reworked <code>src/augment.py</code>'s loop into a tiered <code>--enrich</code> mode: state "
+    "(<code>enrichment_tier</code>) lives in the spreadsheet itself, and each run advances every company one "
+    "tier further — contact info, then ownership/trading info, then a rolling recent-news/momentum log that "
+    "keeps refreshing rather than sitting idle once reached. Deliberately stopped short of a \"Buy/Sell/Hold\" "
+    "board floated during scoping: an AI agent generating trading calls is a line worth not crossing, and most "
+    "of these 50 companies are privately held anyway, so there'd be nothing to trade on for most rows. "
+    "\"Momentum\" stays a neutral, informational label instead.",
+    body_style))
+
 doc.build(story)
 print("Built reflection.pdf")

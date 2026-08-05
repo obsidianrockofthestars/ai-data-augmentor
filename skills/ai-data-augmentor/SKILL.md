@@ -53,6 +53,12 @@ document.
   it can block a CI pipeline, not just print a summary nobody reads.
 - **Cite everything.** Every row carries the URL the answer came from, so a
   human can spot-check without re-researching from scratch.
+- **A repeat run should add ground, not just re-walk it.** If a task is
+  going to run on a schedule, design what it re-checks vs. what it should
+  push further each time (`--enrich`'s tiers: contact info → trading info →
+  a rolling news/momentum log) — otherwise most scheduled runs are no-ops.
+  Never let that "push further" step slide into generating a recommendation
+  (e.g. trading calls) the agent shouldn't be making.
 
 ## Related pages / prior art
 

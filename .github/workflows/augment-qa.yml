@@ -12,8 +12,17 @@ name: Augment + QA Gate
 #
 # If a repo secret ANTHROPIC_API_KEY is configured, the scheduled run below
 # switches to --live and re-researches the data for real, then commits the
-# refresh — that's the actual "looping" re-verification, running on a
-# schedule instead of a human re-triggering it.
+# refresh.
+#
+# Class 6 follow-up (Jeremy's answer on looping vs. scheduled tasks, ~01:06:07):
+# a scheduled run that just re-verifies location/phone/website is close to a
+# no-op, since those barely change — that's not really "looping" in the sense
+# he meant ("you're telling the AI to go and improve on itself each time it
+# iterates"). So on top of the base re-check, a live scheduled run also takes
+# one --enrich step: it advances every company one tier further (contact info
+# -> ownership/trading info -> a rolling recent-news/momentum signal log,
+# state tracked in the CSV itself via enrichment_tier), so each week's run
+# genuinely adds something the last one didn't, instead of repeating it.
 
 on:
   push:
@@ -51,6 +60,26 @@ jobs:
             python src/augment.py --input data/starter-companies.csv --output data/augmented-companies.csv --offline
           fi
 
+      - name: Progressive enrichment loop (scheduled live runs only)
+        if: github.event_name == 'schedule'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "Advancing every company one enrichment tier (contact -> trading -> signal log)."
+            python src/augment.py --enrich --live --data data/augmented-companies.csv
+            python scripts/build_xlsx.py
+            python -c "
+          import csv, json
+          with open('data/augmented-companies.csv', newline='', encoding='utf-8') as f:
+              rows = list(csv.DictReader(f))
+          with open('data/augmented-companies.json', 'w', encoding='utf-8') as f:
+              json.dump(rows, f, indent=2)
+          "
+          else
+            echo "No ANTHROPIC_API_KEY secret — skipping the enrichment loop this run."
+          fi
+
       - name: QA gate
         run: python src/qa.py data/augmented-companies.csv
 
@@ -63,12 +92,12 @@ jobs:
       - name: Commit refreshed data (scheduled live runs only)
         if: github.event_name == 'schedule'
         run: |
-          if git diff --quiet -- data/augmented-companies.csv; then
+          if git diff --quiet -- data/augmented-companies.csv data/augmented-companies.json data/augmented-companies.xlsx; then
             echo "No changes to commit."
           else
             git config user.name "ai-data-augmentor-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add data/augmented-companies.csv
-            git commit -m "chore: scheduled re-augmentation refresh [skip ci]"
+            git add data/augmented-companies.csv data/augmented-companies.json data/augmented-companies.xlsx
+            git commit -m "chore: scheduled re-augmentation + enrichment loop refresh [skip ci]"
             git push
           fi

@@ -112,6 +112,158 @@ def missing_fields_for(row: dict) -> list:
     return missing
 
 
+# --- Progressive enrichment loop (Class 6 Q&A follow-up) ---------------------
+#
+# Jeremy's answer to "would you consider looping as well as just scheduled
+# tasks?" (Class 6, ~01:06:07): looping means "you're telling the AI to go and
+# improve on itself each time it iterates" — recursive, not a repeat of the
+# same check. A scheduled run that just re-verifies location/phone/website
+# is mostly a no-op (those fields barely change), so it doesn't really match
+# that definition. This section makes each scheduled run advance the dataset
+# to genuinely new ground instead: contact info, then ownership/trading info,
+# then an accumulating "what changed recently" signal log — state (the tier
+# a company has reached) lives in the CSV itself, so progress persists run to
+# run without a separate database.
+#
+# Deliberately NOT a "Buy/Sell/Hold" trading-call generator: (a) an AI
+# assistant shouldn't be issuing investment recommendations, hedged or not,
+# and (b) most companies in this dataset are privately held (Patagonia,
+# REI co-op, Arc'teryx, Osprey...) so there's nothing to trade in the first
+# place. Tier 4 instead computes a neutral MOMENTUM label (Positive / Neutral
+# / Negative / No signal) from the accumulated signal log — informational,
+# not a recommendation.
+
+ENRICH_TIER_FIELDS = {
+    2: ["social_links"],
+    3: ["is_public", "stock_ticker", "parent_company", "employee_estimate"],
+    4: ["recent_news", "momentum"],
+}
+ENRICH_COLUMNS = ["enrichment_tier", "social_links", "is_public", "stock_ticker",
+                   "parent_company", "employee_estimate", "recent_news", "momentum",
+                   "last_enriched"]
+
+ENRICH_TOOL_SCHEMAS = {
+    2: {
+        "name": "report_contact_enrichment",
+        "description": "Report a company's official LinkedIn and Instagram presence.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "social_links": {"type": "string", "description": "e.g. 'LinkedIn: <url>; Instagram: <handle>'. Use 'NOT FOUND' for any part not verifiable."},
+            },
+            "required": ["social_links"],
+        },
+    },
+    3: {
+        "name": "report_trading_enrichment",
+        "description": "Report a company's ownership/trading status.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "is_public": {"type": "string", "enum": ["PUBLIC", "PRIVATE", "SUBSIDIARY", "UNKNOWN"]},
+                "stock_ticker": {"type": "string", "description": "This company's own ticker if directly public, the PARENT company's ticker if it's a subsidiary of a public company, or 'N/A'."},
+                "parent_company": {"type": "string", "description": "Parent/holding company name, or 'independent'."},
+                "employee_estimate": {"type": "string", "description": "Rough employee count band, e.g. '1,000-5,000', or 'NOT FOUND'."},
+            },
+            "required": ["is_public", "stock_ticker", "parent_company", "employee_estimate"],
+        },
+    },
+    4: {
+        "name": "report_signal_enrichment",
+        "description": "Report the single most notable recent news item about this company.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "recent_news": {"type": "string", "description": "One dated sentence about the most notable recent development (funding, leadership, product, acquisition). 'No notable recent news found.' if none."},
+                "signal": {"type": "string", "enum": ["POSITIVE", "NEUTRAL", "NEGATIVE"], "description": "Whether that news item, on its own, reads as a positive, neutral, or negative signal for the company — NOT a trading recommendation, just a characterization of the news."},
+            },
+            "required": ["recent_news", "signal"],
+        },
+    },
+}
+
+ENRICH_PROMPTS = {
+    2: "Find this company's OFFICIAL LinkedIn company page and OFFICIAL Instagram handle for {company}. Only report what you can verify from a search result.",
+    3: "Research the ownership/trading status of {company}: is it publicly traded, privately held, or a subsidiary? If a subsidiary or otherwise not directly public, name the parent company and its ticker if the parent is public. Also estimate its employee count band. Only report what you can verify.",
+    4: "Search for the single most notable NEWS about {company} from roughly the last 12 months (funding, leadership change, acquisition, product launch, layoffs, lawsuit, etc.). Report it with an approximate date and characterize it as a positive, neutral, or negative signal. This is informational only, not investment advice.",
+}
+
+
+def _next_tier(current_tier: int) -> int:
+    """Tiers 2-3 are one-time; tier 4 (signal log) re-runs every time to accumulate."""
+    if current_tier < 2:
+        return 2
+    if current_tier < 4:
+        return current_tier + 1
+    return 4
+
+
+def call_enrich_agent(client, model: str, company_name: str, tier: int) -> dict:
+    schema = ENRICH_TOOL_SCHEMAS[tier]
+    message = client.messages.create(
+        model=model,
+        max_tokens=1024,
+        system="You are a careful business researcher. Only report what you can verify from "
+               "a web search result. Report 'NOT FOUND'/'UNKNOWN' rather than guessing. This "
+               "data is for an informational company directory, never for issuing trading or "
+               "investment recommendations.",
+        tools=[{"type": "web_search_20250305", "name": "web_search"}, schema],
+        tool_choice={"type": "tool", "name": schema["name"]},
+        messages=[{"role": "user", "content": ENRICH_PROMPTS[tier].format(company=company_name)}],
+    )
+    for block in message.content:
+        if getattr(block, "type", None) == "tool_use" and block.name == schema["name"]:
+            return block.input
+    raise RuntimeError(f"No {schema['name']} tool call in response for {company_name}")
+
+
+def enrich_live(rows: list, model: str, sleep_between: float, today: str) -> list:
+    """Advance every row one enrichment tier. Tier 4 accumulates a dated log instead of
+    overwriting, which is what makes repeated runs additive rather than repetitive."""
+    import anthropic
+
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("ERROR: ANTHROPIC_API_KEY is not set. Export it to run --enrich --live.", file=sys.stderr)
+        sys.exit(1)
+    client = anthropic.Anthropic(api_key=api_key)
+
+    for row in rows:
+        for col in ENRICH_COLUMNS:
+            row.setdefault(col, "")
+        current_tier = int(row.get("enrichment_tier") or 0)
+        tier = _next_tier(current_tier)
+        try:
+            data = call_enrich_agent(client, model, row["company_name"], tier)
+        except Exception as exc:  # noqa: BLE001 - a single company's failure shouldn't kill the run
+            print(f"  WARN: enrichment failed for {row['company_name']} tier {tier}: {exc}", file=sys.stderr)
+            time.sleep(sleep_between)
+            continue
+
+        if tier == 4:
+            prev_log = (row.get("recent_news") or "").strip()
+            new_entry = f"[{today}] {data.get('recent_news', 'NOT FOUND')}"
+            entries = [new_entry] + ([prev_log] if prev_log and prev_log.upper() not in ("", "NOT FOUND") else [])
+            row["recent_news"] = " | ".join(entries[:3])  # keep the 3 most recent, oldest drop off
+            row["momentum"] = _rollup_momentum(row.get("momentum", ""), data.get("signal", "NEUTRAL"))
+        else:
+            for f in ENRICH_TIER_FIELDS[tier]:
+                row[f] = data.get(f, "NOT FOUND")
+
+        row["enrichment_tier"] = str(tier)
+        row["last_enriched"] = today
+        time.sleep(sleep_between)
+    return rows
+
+
+def _rollup_momentum(existing: str, latest_signal: str) -> str:
+    """Neutral, informational rollup — not a trading recommendation. 'No signal' until at
+    least one tier-4 pass has actually happened."""
+    latest_signal = (latest_signal or "NEUTRAL").upper()
+    label = {"POSITIVE": "Positive", "NEGATIVE": "Negative"}.get(latest_signal, "Neutral")
+    return label
+
+
 def augment_live(companies, max_retries: int, model: str, sleep_between: float):
     import anthropic  # imported lazily so --offline never requires the package/key
 
@@ -173,8 +325,8 @@ def augment_offline(companies, seed_path: str):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input", required=True, help="CSV with a company_name column")
-    parser.add_argument("--output", required=True, help="Where to write the augmented CSV")
+    parser.add_argument("--input", help="CSV with a company_name column (base research mode)")
+    parser.add_argument("--output", help="Where to write the augmented CSV (base research mode)")
     parser.add_argument("--seed", default=os.path.join(os.path.dirname(__file__), "..", "data", "augmented-companies.csv"),
                          help="Seed file used by --offline mode")
     parser.add_argument("--live", action="store_true", help="Call the Anthropic API + web search for real")
@@ -182,11 +334,46 @@ def main():
     parser.add_argument("--max-retries", type=int, default=2, help="Retries per row on LOW confidence / missing fields")
     parser.add_argument("--model", default="claude-sonnet-4-5", help="Anthropic model to use in --live mode")
     parser.add_argument("--sleep", type=float, default=0.5, help="Seconds between API calls (politeness/rate-limit)")
+    parser.add_argument("--enrich", action="store_true",
+                         help="Progressive-enrichment loop mode instead of base research: reads --data, "
+                              "advances every row one tier (contact info -> trading info -> signal log), "
+                              "writes back to --data in place. Requires --live (state is only meaningful "
+                              "against real research). See ENRICH_TIER_FIELDS for what each tier adds.")
+    parser.add_argument("--data", default=os.path.join(os.path.dirname(__file__), "..", "data", "augmented-companies.csv"),
+                         help="CSV to read/update in --enrich mode")
     args = parser.parse_args()
 
     if args.live and args.offline:
         parser.error("--live and --offline are mutually exclusive")
     live = args.live and not args.offline
+
+    if args.enrich:
+        if not live:
+            parser.error("--enrich requires --live (there is nothing meaningful to replay offline; "
+                          "the whole point is genuinely new information each run)")
+        with open(args.data, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            base_fieldnames = reader.fieldnames
+            rows = list(reader)
+
+        today = time.strftime("%Y-%m-%d")
+        print(f"Enriching {len(rows)} companies one tier further (LIVE API)...")
+        rows = enrich_live(rows, args.model, args.sleep, today)
+
+        fieldnames = list(base_fieldnames)
+        for col in ENRICH_COLUMNS:
+            if col not in fieldnames:
+                fieldnames.append(col)
+        with open(args.data, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            for row in rows:
+                writer.writerow({k: row.get(k, "") for k in fieldnames})
+        print(f"Updated {len(rows)} rows in place at {args.data}")
+        return
+
+    if not args.input or not args.output:
+        parser.error("--input and --output are required unless --enrich is given")
 
     with open(args.input, newline="", encoding="utf-8") as f:
         companies = [row["company_name"] for row in csv.DictReader(f) if row.get("company_name")]

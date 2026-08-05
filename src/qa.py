@@ -46,6 +46,7 @@ class QAReport:
     not_found_location: int = 0
     not_found_website: int = 0
     issues: list = field(default_factory=list)
+    tier_counts: dict = field(default_factory=dict)  # informational only, never gates CI
 
     @property
     def flagged_rows(self):
@@ -58,6 +59,9 @@ class QAReport:
             f"  NOT FOUND: phone={self.not_found_phone} location={self.not_found_location} website={self.not_found_website}",
             f"  format issues: {len(self.issues)}",
         ]
+        if self.tier_counts:
+            tiers = ", ".join(f"tier{t}={c}" for t, c in sorted(self.tier_counts.items()))
+            lines.append(f"  enrichment tiers (informational, not gated): {tiers}")
         if self.issues:
             lines.append("  --- issues ---")
             for i in self.issues:
@@ -97,6 +101,10 @@ def qa_row(row: dict, row_number: int, report: QAReport):
 
     if not (row.get("source_url") or "").strip():
         report.issues.append(RowIssue(row_number, company, "source_url", "no source cited for this row"))
+
+    tier_raw = (row.get("enrichment_tier") or "").strip()
+    if tier_raw:
+        report.tier_counts[tier_raw] = report.tier_counts.get(tier_raw, 0) + 1
 
 
 def run_qa(csv_path: str) -> QAReport:

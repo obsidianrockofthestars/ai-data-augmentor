@@ -51,10 +51,17 @@
         <th data-key="confidence">Confidence</th>
         <th>Source</th>
         <th>Notes</th>
+        <th>Social</th>
+        <th>Parent / Ticker</th>
+        <th>Recent News</th>
+        <th data-key="momentum">Momentum</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
+  <p class="sub" style="margin-top:10px;">Social / Parent / Recent News / Momentum columns fill in as the
+    <code>--enrich</code> loop advances each company through tiers 2-4. Momentum is an informational
+    characterization of recent news, not a trading recommendation.</p>
 
 <script>
 let allRows = [];
@@ -93,6 +100,10 @@ function render() {
       <td><span class="badge ${r.confidence}">${escapeHtml(r.confidence || "")}</span></td>
       <td>${r.source_url && r.source_url.toUpperCase() !== "NOT FOUND" ? `<a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener">source</a>` : "—"}</td>
       <td style="max-width:220px;color:#64748b;">${escapeHtml(r.notes || "")}</td>
+      <td>${cell(r.social_links)}</td>
+      <td>${cell((r.parent_company || "") + (r.stock_ticker && r.stock_ticker !== "N/A" ? ` (${r.stock_ticker})` : ""))}</td>
+      <td style="max-width:220px;color:#64748b;">${cell(r.recent_news)}</td>
+      <td>${r.momentum ? `<span class="badge ${r.momentum === 'Positive' ? 'HIGH' : r.momentum === 'Negative' ? 'LOW' : 'MEDIUM'}">${escapeHtml(r.momentum)}</span>` : '<span class="notfound">no signal</span>'}</td>
     </tr>
   `).join("");
 }
