@@ -8,7 +8,7 @@ compatibility_date = "2025-01-01"
 # note in README how to switch to per-company keys if this ever needs to
 # scale past a few thousand rows).
 kv_namespaces = [
-  { binding = "COMPANY_DATA", id = "REPLACE_WITH_KV_NAMESPACE_ID" }
+  { binding = "COMPANY_DATA", id = "04085da793dd437fb4b7bfc5feba0e74" }
 ]
 
 [observability]

@@ -16,6 +16,17 @@ loudly on hallucination risk.
 | **Extra Challenge** | Serverless compute + a NoSQL-shaped store, deployed via IaC | `cf-worker/`, `infra/` (Cloudflare Workers + KV via Terraform) |
 | **Super-Extra Challenge** | One-shot replaced with a validate-and-retry loop; a real CI/CD pipeline; output served from Cloudflare's edge network (which doubles as the CDN tier) | `src/augment.py` (`--max-retries`), `.github/workflows/augment-qa.yml`, `cf-worker/` |
 
+### Live
+
+Deployed and serving real data: **https://ai-data-augmentor.dylanleeson.workers.dev**
+(HTML table at `/`, JSON at `/api/companies`, health check at `/api/health`).
+Deployed via `wrangler deploy` + `npm run kv:push` on 2026-08-05, KV namespace
+id `04085da793dd437fb4b7bfc5feba0e74`. `infra/` still documents the same
+setup as Terraform for reproducibility, but the live resources above were
+provisioned directly with wrangler — if you later run `terraform apply`
+against this account, either `terraform import` the existing KV namespace/
+Worker first or expect it to try to create a second copy.
+
 ### A scoping note on the Extra/Super-Extra tiers
 
 The assignment's own examples for these bonus tiers are AWS/Azure-flavored
