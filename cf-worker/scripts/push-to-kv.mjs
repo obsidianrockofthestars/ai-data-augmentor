@@ -15,7 +15,11 @@ const csvPath = path.join(__dirname, "..", "..", "data", "augmented-companies.cs
 const jsonPath = path.join(__dirname, "..", "..", "data", "augmented-companies.json");
 
 function parseCsv(text) {
-  const [headerLine, ...lines] = text.trim().split("\n");
+  // Python's csv.writer defaults to CRLF line endings (RFC4180-correct), but a plain
+  // split("\n") leaves a trailing "\r" stuck on every line's last field -- caught this
+  // once it was already live (corrupted the last column's key: "last_enriched\r").
+  // Normalize both conventions before splitting.
+  const [headerLine, ...lines] = text.replace(/\r\n/g, "\n").trim().split("\n");
   const headers = splitCsvLine(headerLine);
   return lines.filter(Boolean).map((line) => {
     const values = splitCsvLine(line);

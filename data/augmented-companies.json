@@ -217,7 +217,7 @@
   },
   {
     "company_name": "Fjallraven",
-    "location": "\u00d6rnsk\u00f6ldsvik, Sweden (global HQ)",
+    "location": "Örnsköldsvik, Sweden (global HQ)",
     "phone": "(855) 996-3746",
     "website": "https://www.fjallraven.com",
     "confidence": "HIGH",
@@ -361,7 +361,7 @@
   },
   {
     "company_name": "Salomon",
-    "location": "\u00c9pagny-Metz-Tessy, France (global HQ)",
+    "location": "Épagny-Metz-Tessy, France (global HQ)",
     "phone": "833-230-0292",
     "website": "https://www.salomon.com",
     "confidence": "MEDIUM",
