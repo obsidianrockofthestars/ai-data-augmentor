@@ -1,0 +1,15 @@
+{
+  "name": "ai-data-augmentor-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker that serves the AI Data Augmentor's output at the edge (serverless compute + NoSQL/KV store + built-in CDN delivery).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "kv:create": "wrangler kv namespace create COMPANY_DATA",
+    "kv:push": "node scripts/push-to-kv.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,452 @@
+[
+  {
+    "company_name": "Patagonia",
+    "location": "Ventura, California, USA",
+    "phone": "1-800-638-6464",
+    "website": "https://www.patagonia.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.patagonia.com/contact-us.html",
+    "notes": ""
+  },
+  {
+    "company_name": "The North Face",
+    "location": "Denver, Colorado, USA",
+    "phone": "1-888-863-1968",
+    "website": "https://www.thenorthface.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.thenorthface.com/help/contact-us.html",
+    "notes": ""
+  },
+  {
+    "company_name": "REI Co-op",
+    "location": "Kent, Washington, USA",
+    "phone": "1-800-426-4840",
+    "website": "https://www.rei.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.rei.com/newsroom/contact-us",
+    "notes": ""
+  },
+  {
+    "company_name": "Columbia Sportswear",
+    "location": "Portland, Oregon, USA (Cedar Mill/Washington County HQ campus)",
+    "phone": "(503) 985-4000",
+    "website": "https://www.columbia.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.bbb.org/us/or/portland/profile/retail-sportswear/columbia-sportswear-company-1296-69001089",
+    "notes": ""
+  },
+  {
+    "company_name": "Arc'teryx",
+    "location": "North Vancouver, British Columbia, Canada",
+    "phone": "1-866-458-2473",
+    "website": "https://arcteryx.com",
+    "confidence": "HIGH",
+    "source_url": "https://arcteryx.com/us/en/help",
+    "notes": ""
+  },
+  {
+    "company_name": "Cotopaxi",
+    "location": "Salt Lake City, Utah, USA",
+    "phone": "1-844-268-6729",
+    "website": "https://www.cotopaxi.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.bbb.org/us/ut/salt-lake-city/profile/online-retailer/cotopaxi-1166-90028226",
+    "notes": ""
+  },
+  {
+    "company_name": "Black Diamond Equipment",
+    "location": "Salt Lake City, Utah, USA",
+    "phone": "1-800-775-5552",
+    "website": "https://blackdiamondequipment.com",
+    "confidence": "HIGH",
+    "source_url": "https://blackdiamondequipment.com/pages/contact",
+    "notes": ""
+  },
+  {
+    "company_name": "Marmot",
+    "location": "Rohnert Park, California, USA",
+    "phone": "1-888-357-3262",
+    "website": "https://www.marmot.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.marmot.com/Support-Show?cfid=support",
+    "notes": ""
+  },
+  {
+    "company_name": "Mountain Hardwear",
+    "location": "Richmond, California, USA",
+    "phone": "1-877-927-5649",
+    "website": "https://www.mountainhardwear.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.mountainhardwear.com/help-telephone.html",
+    "notes": ""
+  },
+  {
+    "company_name": "Outdoor Research",
+    "location": "Seattle, Washington, USA",
+    "phone": "1-855-967-8197",
+    "website": "https://www.outdoorresearch.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.outdoorresearch.com/pages/contact",
+    "notes": ""
+  },
+  {
+    "company_name": "prAna",
+    "location": "Carlsbad, California, USA",
+    "phone": "(866) 915-6457",
+    "website": "https://www.prana.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.bbb.org/us/ca/carlsbad/profile/yoga-supplies/prana-1126-15029448",
+    "notes": ""
+  },
+  {
+    "company_name": "Kuhl",
+    "location": "Salt Lake City, Utah, USA",
+    "phone": "1-888-218-3181",
+    "website": "https://www.kuhl.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.kuhl.com/contact/",
+    "notes": ""
+  },
+  {
+    "company_name": "Fjallraven",
+    "location": "\u00d6rnsk\u00f6ldsvik, Sweden (global HQ)",
+    "phone": "(855) 996-3746",
+    "website": "https://www.fjallraven.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.fjallraven.com/us/en-us/customer-service/contact/",
+    "notes": "North America office in Louisville, Colorado"
+  },
+  {
+    "company_name": "Osprey Packs",
+    "location": "Cortez, Colorado, USA",
+    "phone": "866-284-7830",
+    "website": "https://www.osprey.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.osprey.com/contact-us",
+    "notes": ""
+  },
+  {
+    "company_name": "Deuter",
+    "location": "Boulder, Colorado, USA (Deuter USA office)",
+    "phone": "(303) 652-3102",
+    "website": "https://www.deuter.com/us-en",
+    "confidence": "MEDIUM",
+    "source_url": "https://outdoorindustry.org/press-release/deuter-ortovox-expand-u-s-footprint-with-new-boulder-headquarters/",
+    "notes": "Global parent Deuter Sport HQ is Gersthofen, Germany"
+  },
+  {
+    "company_name": "Gregory Mountain Products",
+    "location": "Salt Lake City, Utah, USA",
+    "phone": "1-855-475-1625",
+    "website": "https://www.gregory.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.gregory.com/about-us.html",
+    "notes": ""
+  },
+  {
+    "company_name": "Big Agnes",
+    "location": "Steamboat Springs, Colorado, USA",
+    "phone": "(877) 554-8975",
+    "website": "https://www.bigagnes.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.elliott.org/company-contacts/big-agnes-customer-service-contacts/",
+    "notes": ""
+  },
+  {
+    "company_name": "NEMO Equipment",
+    "location": "Dover, New Hampshire, USA",
+    "phone": "NOT FOUND",
+    "website": "https://www.nemoequipment.com",
+    "confidence": "LOW",
+    "source_url": "https://www.nemoequipment.com/pages/contact",
+    "notes": "Phone number could not be verified; flagged for manual follow-up"
+  },
+  {
+    "company_name": "Therm-a-Rest",
+    "location": "Seattle, Washington, USA (Cascade Designs)",
+    "phone": "(206) 505-9500",
+    "website": "https://www.thermarest.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://en.wikipedia.org/wiki/Therm-a-Rest",
+    "notes": ""
+  },
+  {
+    "company_name": "MSR",
+    "location": "Seattle, Washington, USA (Cascade Designs)",
+    "phone": "(206) 505-9500",
+    "website": "https://www.msrgear.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://en.wikipedia.org/wiki/Mountain_Safety_Research",
+    "notes": "Mountain Safety Research"
+  },
+  {
+    "company_name": "Salomon",
+    "location": "\u00c9pagny-Metz-Tessy, France (global HQ)",
+    "phone": "833-230-0292",
+    "website": "https://www.salomon.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://gethuman.com/phone-number/Salomon-Sports",
+    "notes": "US operations HQ: Ogden, Utah"
+  },
+  {
+    "company_name": "Merrell",
+    "location": "Rockford, Michigan, USA",
+    "phone": "(800) 288-3124",
+    "website": "https://www.merrell.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.merrell.com/US/en/content?caid=contact-information-20200330",
+    "notes": ""
+  },
+  {
+    "company_name": "Keen",
+    "location": "Portland, Oregon, USA",
+    "phone": "1-866-676-5336",
+    "website": "https://www.keenfootwear.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://keen-footwear.pissedconsumer.com/customer-service.html",
+    "notes": ""
+  },
+  {
+    "company_name": "Vasque",
+    "location": "Red Wing, Minnesota, USA",
+    "phone": "+1 800-224-4453",
+    "website": "https://vasqueboots.com",
+    "confidence": "HIGH",
+    "source_url": "https://vasqueboots.com/faq-frequently-asked-questions/",
+    "notes": ""
+  },
+  {
+    "company_name": "La Sportiva",
+    "location": "Boulder, Colorado, USA (North America HQ)",
+    "phone": "(720) 259-0135",
+    "website": "https://www.lasportivausa.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.lasportivausa.com/pages/about-us",
+    "notes": "Global HQ: Ziano di Fiemme, Italy"
+  },
+  {
+    "company_name": "Scarpa",
+    "location": "Asolo, Italy (global HQ)",
+    "phone": "1-303-998-2895",
+    "website": "https://us.scarpa.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://us.scarpa.com/pages/contact",
+    "notes": "Boulder, Colorado is the North America office"
+  },
+  {
+    "company_name": "Hoka",
+    "location": "Goleta, California, USA (Deckers Brands HQ)",
+    "phone": "1-866-491-3125",
+    "website": "https://www.hoka.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.deckers.com/contact",
+    "notes": ""
+  },
+  {
+    "company_name": "Danner",
+    "location": "Portland, Oregon, USA",
+    "phone": "(877) 432-6637",
+    "website": "https://www.danner.com",
+    "confidence": "HIGH",
+    "source_url": "https://support.danner.com/hc/en-us/p/contact",
+    "notes": ""
+  },
+  {
+    "company_name": "Oboz Footwear",
+    "location": "Bozeman, Montana, USA",
+    "phone": "(406) 522-0319",
+    "website": "https://obozfootwear.com",
+    "confidence": "HIGH",
+    "source_url": "https://obozfootwear.com/pages/about-us",
+    "notes": ""
+  },
+  {
+    "company_name": "Smartwool",
+    "location": "Steamboat Springs, Colorado, USA",
+    "phone": "1-888-879-9665",
+    "website": "https://www.smartwool.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.smartwool.com/en-us/pages/contact-us",
+    "notes": ""
+  },
+  {
+    "company_name": "Darn Tough",
+    "location": "Northfield, Vermont, USA",
+    "phone": "(877) 327-6883",
+    "website": "https://darntough.com",
+    "confidence": "HIGH",
+    "source_url": "https://darntough.com/pages/contact-us",
+    "notes": ""
+  },
+  {
+    "company_name": "Icebreaker",
+    "location": "Auckland, New Zealand",
+    "phone": "1-888-530-0075",
+    "website": "https://www.icebreaker.com",
+    "confidence": "HIGH",
+    "source_url": "https://na.icebreaker.com/en-us/pages/help",
+    "notes": ""
+  },
+  {
+    "company_name": "Rab",
+    "location": "Alfreton, Derbyshire, United Kingdom",
+    "phone": "+44 (0) 1773 601870",
+    "website": "https://rab.equipment",
+    "confidence": "HIGH",
+    "source_url": "https://equipuk.com/locations",
+    "notes": ""
+  },
+  {
+    "company_name": "Mountain Equipment",
+    "location": "Manchester, England, United Kingdom",
+    "phone": "+44 161 366 5020",
+    "website": "https://www.mountain-equipment.com",
+    "confidence": "LOW",
+    "source_url": "https://www.pissedconsumer.com/company/mountain-equipment/customer-service.html",
+    "notes": "Only found on a secondary/complaints directory, not the official site; treat as unverified"
+  },
+  {
+    "company_name": "Helly Hansen",
+    "location": "Oslo, Norway",
+    "phone": "+47 21 05 02 57",
+    "website": "https://www.hellyhansen.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.hellyhansen.com/our-offices",
+    "notes": ""
+  },
+  {
+    "company_name": "Salewa",
+    "location": "Bolzano, Italy",
+    "phone": "NOT FOUND",
+    "website": "https://www.salewa.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.salewa.com/imprint",
+    "notes": "Phone number could not be verified; flagged for manual follow-up"
+  },
+  {
+    "company_name": "Mammut",
+    "location": "Seon, Switzerland",
+    "phone": "+41 (0) 62 769 81 81",
+    "website": "https://www.mammut.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.mammut.com/us/en/legal/legal-notice",
+    "notes": ""
+  },
+  {
+    "company_name": "Ortovox",
+    "location": "Taufkirchen, Germany",
+    "phone": "+49 (0)89 666 74 0",
+    "website": "https://www.ortovox.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.ortovox.com/us-en/imprint",
+    "notes": ""
+  },
+  {
+    "company_name": "Klean Kanteen",
+    "location": "Chico, California, USA",
+    "phone": "1-800-767-3173",
+    "website": "https://www.kleankanteen.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.kleankanteen.com/pages/imprint",
+    "notes": ""
+  },
+  {
+    "company_name": "Hydro Flask",
+    "location": "Bend, Oregon, USA",
+    "phone": "1-888-584-9376",
+    "website": "https://www.hydroflask.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.hydroflask.com/contact-us",
+    "notes": ""
+  },
+  {
+    "company_name": "Nalgene",
+    "location": "Rochester, New York, USA",
+    "phone": "1-844-625-4363",
+    "website": "https://nalgene.com",
+    "confidence": "HIGH",
+    "source_url": "https://nalgene.com/contact/",
+    "notes": ""
+  },
+  {
+    "company_name": "CamelBak",
+    "location": "Petaluma, California, USA",
+    "phone": "1-800-455-8203",
+    "website": "https://www.camelbak.com",
+    "confidence": "MEDIUM",
+    "source_url": "https://www.camelbak.com/contact",
+    "notes": "CamelBak (Vista Outdoor/Revelyst) announced Feb 2024 it was closing the Petaluma office; current HQ city is unconfirmed as of this run"
+  },
+  {
+    "company_name": "Yeti",
+    "location": "Austin, Texas, USA",
+    "phone": "1-833-225-9384",
+    "website": "https://www.yeti.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.yeti.com/contact-us.html",
+    "notes": ""
+  },
+  {
+    "company_name": "Stanley (Stanley 1913)",
+    "location": "Seattle, Washington, USA",
+    "phone": "1-800-251-4535",
+    "website": "https://www.stanley1913.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.stanley1913.com/pages/contact",
+    "notes": "Name is ambiguous: this is the Stanley 1913 drinkware brand (PMI Worldwide), not Stanley Black & Decker's tool brand"
+  },
+  {
+    "company_name": "Leatherman",
+    "location": "Portland, Oregon, USA",
+    "phone": "1-800-847-8665",
+    "website": "https://www.leatherman.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.leatherman.com/customerservice-contactus.html",
+    "notes": ""
+  },
+  {
+    "company_name": "Petzl",
+    "location": "Crolles, France",
+    "phone": "+33 4 76 92 09 00",
+    "website": "https://www.petzl.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.petzl.com/FR/en/legal",
+    "notes": "US subsidiary Petzl America is HQ'd in Salt Lake City, UT, phone +1 801 926 1500"
+  },
+  {
+    "company_name": "Garmin",
+    "location": "Olathe, Kansas, USA",
+    "phone": "1-913-397-8200",
+    "website": "https://www.garmin.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.bbb.org/us/ks/olathe/profile/global-positioning-systems/garmin-international-inc-0714-97061335",
+    "notes": "Primarily an electronics/GPS/wearables company; legal HQ is Schaffhausen, Switzerland, main US operating HQ is Olathe, KS"
+  },
+  {
+    "company_name": "Suunto",
+    "location": "Vantaa, Finland",
+    "phone": "+358 9 875 870",
+    "website": "https://www.suunto.com",
+    "confidence": "HIGH",
+    "source_url": "https://us.suunto.com/pages/suunto-head-office",
+    "notes": "Primarily a watch/dive-computer/electronics company that also sells outdoor sports gear"
+  },
+  {
+    "company_name": "Sonder",
+    "location": "NOT FOUND",
+    "phone": "NOT FOUND",
+    "website": "NOT FOUND",
+    "confidence": "LOW",
+    "source_url": "NOT FOUND",
+    "notes": "Could not verify a real, established apparel/outdoor-gear company named 'Sonder' with a public HQ and phone. Rejected candidates: Sonder Holdings Inc. (hospitality, not gear), 'Sonder Bikes' (a house brand sold only via one UK retailer), unverifiable small shops. Left blank rather than guessed."
+  },
+  {
+    "company_name": "Backcountry",
+    "location": "Park City, Utah, USA",
+    "phone": "1-801-204-4655",
+    "website": "https://www.backcountry.com",
+    "confidence": "HIGH",
+    "source_url": "https://www.backcountry.com/info/help-center",
+    "notes": ""
+  }
+]

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Data Augmentor — Review UI</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; }
+  h1 { font-size: 20px; margin-bottom: 2px; }
+  p.sub { color: #64748b; margin-top: 0; font-size: 14px; }
+  .controls { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; align-items: center; }
+  input[type="text"] { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; min-width: 220px; }
+  select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  .stat { font-size: 13px; color: #475569; background: white; border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 12px; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef2f7; font-size: 13px; vertical-align: top; }
+  th { background: #1f2937; color: white; position: sticky; top: 0; cursor: pointer; user-select: none; }
+  tr:hover { background: #f1f5f9; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .HIGH { background: #dcfce7; color: #166534; }
+  .MEDIUM { background: #fef3c7; color: #92400e; }
+  .LOW { background: #fee2e2; color: #991b1b; }
+  .notfound { color: #94a3b8; font-style: italic; }
+  a { color: #2563eb; }
+</style>
+</head>
+<body>
+  <h1>AI Data Augmentor — Review UI</h1>
+  <p class="sub">Local review view of <code>data/augmented-companies.json</code>. Serve this folder's parent with
+    <code>python -m http.server 8000</code> and open <code>http://localhost:8000/ui/</code> (fetch needs http://, not file://).
+    For the live edge-served version, see the Cloudflare Worker URL in the README.</p>
+
+  <div class="controls">
+    <input id="search" type="text" placeholder="Filter by company or location..." />
+    <select id="confFilter">
+      <option value="">All confidence levels</option>
+      <option value="HIGH">HIGH only</option>
+      <option value="MEDIUM">MEDIUM only</option>
+      <option value="LOW">LOW only</option>
+    </select>
+    <span class="stat" id="countStat"></span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th data-key="company_name">Company</th>
+        <th data-key="location">Location</th>
+        <th data-key="phone">Phone</th>
+        <th data-key="website">Website</th>
+        <th data-key="confidence">Confidence</th>
+        <th>Source</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+<script>
+let allRows = [];
+let sortKey = "company_name";
+let sortDir = 1;
+
+function cell(v) {
+  if (!v || v.toUpperCase() === "NOT FOUND") return '<span class="notfound">not found</span>';
+  return escapeHtml(v);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const conf = document.getElementById("confFilter").value;
+
+  let rows = allRows.filter(r => {
+    const matchesQuery = !q || (r.company_name + " " + r.location).toLowerCase().includes(q);
+    const matchesConf = !conf || r.confidence === conf;
+    return matchesQuery && matchesConf;
+  });
+
+  rows.sort((a, b) => (a[sortKey] || "").localeCompare(b[sortKey] || "") * sortDir);
+
+  document.getElementById("countStat").textContent = `${rows.length} / ${allRows.length} companies`;
+
+  document.getElementById("rows").innerHTML = rows.map(r => `
+    <tr>
+      <td>${escapeHtml(r.company_name)}</td>
+      <td>${cell(r.location)}</td>
+      <td>${cell(r.phone)}</td>
+      <td>${r.website && r.website.toUpperCase() !== "NOT FOUND" ? `<a href="${escapeHtml(r.website)}" target="_blank" rel="noopener">${escapeHtml(r.website)}</a>` : '<span class="notfound">not found</span>'}</td>
+      <td><span class="badge ${r.confidence}">${escapeHtml(r.confidence || "")}</span></td>
+      <td>${r.source_url && r.source_url.toUpperCase() !== "NOT FOUND" ? `<a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener">source</a>` : "—"}</td>
+      <td style="max-width:220px;color:#64748b;">${escapeHtml(r.notes || "")}</td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("confFilter").addEventListener("change", render);
+document.querySelectorAll("th[data-key]").forEach(th => {
+  th.addEventListener("click", () => {
+    const key = th.dataset.key;
+    sortDir = (sortKey === key) ? -sortDir : 1;
+    sortKey = key;
+    render();
+  });
+});
+
+fetch("../data/augmented-companies.json")
+  .then(r => r.json())
+  .then(data => { allRows = data; render(); })
+  .catch(err => {
+    document.getElementById("rows").innerHTML =
+      `<tr><td colspan="7">Could not load data/augmented-companies.json — ${escapeHtml(err.message)}. Are you serving over http://, not file://?</td></tr>`;
+  });
+</script>
+</body>
+</html>

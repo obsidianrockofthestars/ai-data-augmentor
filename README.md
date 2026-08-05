@@ -1,0 +1,158 @@
+# AI Data Augmentor
+
+CAIO1 Assignment #3 — an agent that takes a spreadsheet of apparel company
+names and augments it with location, phone number, and website, grounded in
+real web search results (not model guesses), with a QA gate that fails
+loudly on hallucination risk.
+
+**Author:** Dylan Leeson. **Built with:** Claude (Anthropic), via Claude Cowork.
+
+## What's in here, by assignment tier
+
+| Tier | What it is | Where |
+|---|---|---|
+| **Base** | The agent itself: reads company names, researches location/phone/website via grounded web search, writes an augmented spreadsheet | `src/augment.py`, `data/` |
+| **Challenge** | README (this file), a lightweight review UI, and the agent packaged as a reusable Claude Skill | `ui/`, `skills/ai-data-augmentor/` |
+| **Extra Challenge** | Serverless compute + a NoSQL-shaped store, deployed via IaC | `cf-worker/`, `infra/` (Cloudflare Workers + KV via Terraform) |
+| **Super-Extra Challenge** | One-shot replaced with a validate-and-retry loop; a real CI/CD pipeline; output served from Cloudflare's edge network (which doubles as the CDN tier) | `src/augment.py` (`--max-retries`), `.github/workflows/augment-qa.yml`, `cf-worker/` |
+
+### A scoping note on the Extra/Super-Extra tiers
+
+The assignment's own examples for these bonus tiers are AWS/Azure-flavored
+(Lambda, DynamoDB, CloudFormation). This build uses **Cloudflare** instead —
+Workers as the serverless-compute tier, Workers KV as the NoSQL-shaped store,
+and Cloudflare's edge network as the CDN, all satisfying the same
+requirements the assignment names ("or another IaC tool," which Terraform's
+Cloudflare provider is). The reasoning: it avoids handing an AI coding
+session live AWS/Azure account keys for a bonus tier on a 15-point
+assignment, and Cloudflare's free tier keeps the whole stack at zero cost.
+See `reflection/reflection.pdf` for the full reasoning and trade-offs.
+
+## Quickstart
+
+```bash
+git clone <this-repo>
+cd ai-data-augmentor
+pip install -r requirements.txt
+
+# Regenerate the augmented spreadsheet (replays the already-researched seed
+# data — no API key needed):
+python src/augment.py --input data/starter-companies.csv --output data/augmented-companies.csv --offline
+
+# Or re-research live (needs your own key):
+export ANTHROPIC_API_KEY=sk-ant-...
+python src/augment.py --input data/starter-companies.csv --output data/augmented-companies.csv --live --max-retries 2
+
+# QA-gate the result (non-zero exit = don't ship it):
+python src/qa.py data/augmented-companies.csv
+```
+
+Open `data/augmented-companies.xlsx` for the formatted spreadsheet
+(color-coded by confidence), or serve the repo locally and open
+`ui/index.html` for a filterable/sortable view:
+
+```bash
+python -m http.server 8000
+# then visit http://localhost:8000/ui/
+```
+
+## How the agent works
+
+`src/augment.py` calls the Anthropic API with the `web_search` server-side
+tool, forcing every response through a structured `report_company_data` tool
+call (schema: location, phone, website, confidence, source_url, notes) — so
+parsing never depends on the model's prose staying in a predictable shape,
+and the model can't just narrate a guess without labeling it.
+
+**Looping instead of one-shot** (the Super-Extra requirement): after the
+first pass, any row that comes back LOW-confidence or missing a required
+field gets re-queried up to `--max-retries` times, with a sharper prompt
+naming exactly what's still unverified. If it's still not found after that,
+the row is honestly marked `NOT FOUND` rather than the agent inventing
+something plausible-sounding. Inventing a business's phone number is a worse
+failure than leaving a blank.
+
+## Quality assurance / hallucination mitigation
+
+`src/qa.py` checks:
+
+- Every row has the required fields present or explicitly `NOT FOUND`.
+- Phone numbers and website URLs match a sane format (not a full
+  re-verification against a live source — that would just add another
+  network call that can itself be wrong — but catches obviously malformed
+  data).
+- Every row cites a `source_url`.
+- The proportion of LOW-confidence/not-found rows stays under 30% — above
+  that, the pipeline fails loudly (`sys.exit(1)`) instead of shipping a
+  spreadsheet that's mostly guesses.
+
+Run against the real dataset in this repo: **50/50 rows, 0 formatting
+issues, 14% flagged as LOW-confidence or not-found** (3 phone numbers, 1
+website, 1 location genuinely could not be verified — see `notes` column;
+one company, "Sonder," could not be confirmed as a real apparel/gear company
+at all and was left blank rather than guessed).
+
+## Deploying for real (Extra/Super-Extra tiers)
+
+The Cloudflare stack in `cf-worker/` and `infra/` is written and validated
+(`terraform validate` passes clean) but **not auto-deployed by this repo** —
+provisioning a live resource on someone's Cloudflare account should always
+be a deliberate, human-run step, not something a repo does on push.
+
+To actually deploy it:
+
+```bash
+cd cf-worker
+npm install
+npx wrangler login                 # or set CLOUDFLARE_API_TOKEN
+npm run kv:create                  # create the KV namespace, then paste its id into wrangler.toml
+npm run kv:push                    # push data/augmented-companies.csv into KV as JSON
+npm run deploy                     # deploys the Worker to https://ai-data-augmentor.<your-subdomain>.workers.dev
+```
+
+Or via Terraform, from `infra/`:
+
+```bash
+terraform init
+terraform plan  -var="cloudflare_api_token=..." -var="cloudflare_account_id=..."
+terraform apply -var="cloudflare_api_token=..." -var="cloudflare_account_id=..."
+```
+
+Use an API token scoped to **Workers Scripts:Edit** + **Workers KV
+Storage:Edit** only — never a Global API Key. See `.env.example`.
+
+## CI/CD
+
+`.github/workflows/augment-qa.yml` runs on every push/PR in `--offline`
+mode (so it works for anyone who forks the repo, no secret required) and
+gates on `src/qa.py`. If a repo secret `ANTHROPIC_API_KEY` is configured,
+the weekly scheduled run switches to `--live`, re-researches the data for
+real, and commits the refresh if anything changed. This mirrors the
+zero-dollar GitHub-Actions QA pattern already proven on a different project
+in the same portfolio (Postmaster Pete's `pmp-qa-loop`) — same idea, reused.
+
+## Repo layout
+
+```
+data/                   starter + augmented spreadsheets (csv/xlsx/json)
+src/augment.py          the agent (grounded lookup + retry loop)
+src/qa.py               the QA gate (library + CLI)
+ui/index.html           local filterable/sortable review UI
+cf-worker/               Cloudflare Worker (serverless + KV + edge/CDN)
+infra/                   Terraform (Cloudflare provider) for the above
+skills/ai-data-augmentor/  this pipeline packaged as a reusable Claude Skill
+.github/workflows/       CI/CD pipeline
+reflection/reflection.pdf  the 1-page assignment reflection
+```
+
+## Known limitations / honest caveats
+
+- Grounded web search is not the same as a verified phone directory — a
+  row marked HIGH confidence means "found on what looks like the official
+  source," not "called and confirmed." Worth a manual spot-check before any
+  business-critical use.
+- A few company names in the starter list are inherently ambiguous
+  (Garmin, Suunto, Stanley) — the agent was instructed to note the
+  ambiguity rather than silently pick one meaning; see the `notes` column.
+- "Sonder" could not be confirmed as an existing apparel/gear company under
+  any close web search — flagged, not guessed.

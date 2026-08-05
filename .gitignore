@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+cf-worker/node_modules/
+cf-worker/.wrangler/
+*.tfstate
+*.tfstate.*
+.terraform/
+# .terraform.lock.hcl is intentionally committed (Hashicorp's recommendation)

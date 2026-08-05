@@ -1,0 +1,74 @@
+name: Augment + QA Gate
+
+# Super-Extra Challenge tier: replaces a one-shot local script run with a
+# repeatable pipeline. Mirrors the zero-dollar GitHub-Actions QA pattern
+# already proven on Postmaster Pete (pmp-qa-loop) — free on GitHub, no cloud
+# billing surface, fails loudly instead of shipping bad data silently.
+#
+# Default behavior (no secret required): runs in --offline mode, replaying
+# the committed seed dataset through the same QA gate every push/PR uses to
+# review. This is what makes CI usable by anyone who forks the repo without
+# needing to hand GitHub an API key.
+#
+# If a repo secret ANTHROPIC_API_KEY is configured, the scheduled run below
+# switches to --live and re-researches the data for real, then commits the
+# refresh — that's the actual "looping" re-verification, running on a
+# schedule instead of a human re-triggering it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+  schedule:
+    - cron: "0 13 * * 1" # weekly Monday 13:00 UTC re-check, only does anything live if the secret is set
+
+jobs:
+  augment-and-qa:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run augmentor
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "ANTHROPIC_API_KEY present on a scheduled run — doing a real, live re-augmentation."
+            python src/augment.py --input data/starter-companies.csv --output data/augmented-companies.csv --live
+          else
+            echo "Running in offline mode (default for push/PR, or when no API key secret is configured)."
+            python src/augment.py --input data/starter-companies.csv --output data/augmented-companies.csv --offline
+          fi
+
+      - name: QA gate
+        run: python src/qa.py data/augmented-companies.csv
+
+      - name: Upload augmented CSV as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: augmented-companies
+          path: data/augmented-companies.csv
+
+      - name: Commit refreshed data (scheduled live runs only)
+        if: github.event_name == 'schedule'
+        run: |
+          if git diff --quiet -- data/augmented-companies.csv; then
+            echo "No changes to commit."
+          else
+            git config user.name "ai-data-augmentor-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/augmented-companies.csv
+            git commit -m "chore: scheduled re-augmentation refresh [skip ci]"
+            git push
+          fi
