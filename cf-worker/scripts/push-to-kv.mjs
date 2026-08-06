@@ -14,38 +14,48 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const csvPath = path.join(__dirname, "..", "..", "data", "augmented-companies.csv");
 const jsonPath = path.join(__dirname, "..", "..", "data", "augmented-companies.json");
 
+// First version of this (split-on-"\n", then split each line on ",") had two real bugs,
+// both caught by an independent review, one after it had already shipped live:
+//   1. Splitting on "\n" alone left a trailing "\r" on every line's last field, since
+//      Python's csv.writer emits RFC4180-correct CRLF ("last_enriched" -> "last_enriched\r"
+//      in the live JSON's key). Fixed 2026-08-05, but only by normalizing CRLF first --
+//      the underlying design (split into lines BEFORE parsing quotes) was still wrong.
+//   2. RFC4180 allows a literal newline inside a quoted field. Splitting into lines
+//      before any quote-awareness would corrupt that field into two broken rows. Never
+//      triggered by this project's actual data (no field currently contains an embedded
+//      newline), but flagged as a real design gap during review, not just the reported
+//      symptom -- fixed properly here: single-pass, quote-aware, only treats \n/\r\n as
+//      a record boundary when OUTSIDE quotes.
 function parseCsv(text) {
-  // Python's csv.writer defaults to CRLF line endings (RFC4180-correct), but a plain
-  // split("\n") leaves a trailing "\r" stuck on every line's last field -- caught this
-  // once it was already live (corrupted the last column's key: "last_enriched\r").
-  // Normalize both conventions before splitting.
-  const [headerLine, ...lines] = text.replace(/\r\n/g, "\n").trim().split("\n");
-  const headers = splitCsvLine(headerLine);
-  return lines.filter(Boolean).map((line) => {
-    const values = splitCsvLine(line);
-    return Object.fromEntries(headers.map((h, i) => [h, values[i] ?? ""]));
-  });
-}
-
-// Minimal RFC4180-ish CSV splitter (handles quoted fields with commas).
-function splitCsvLine(line) {
-  const out = [];
-  let cur = "";
+  const records = [];
+  let field = "";
+  let row = [];
   let inQuotes = false;
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i];
+  let i = 0;
+  const pushField = () => { row.push(field); field = ""; };
+  const pushRow = () => { pushField(); records.push(row); row = []; };
+
+  while (i < text.length) {
+    const c = text[i];
     if (inQuotes) {
-      if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-      else if (c === '"') { inQuotes = false; }
-      else { cur += c; }
-    } else {
-      if (c === '"') inQuotes = true;
-      else if (c === ",") { out.push(cur); cur = ""; }
-      else cur += c;
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i += 2; continue; }
+      if (c === '"') { inQuotes = false; i++; continue; }
+      field += c; i++; continue;
     }
+    if (c === '"') { inQuotes = true; i++; continue; }
+    if (c === ",") { pushField(); i++; continue; }
+    if (c === "\r" && text[i + 1] === "\n") { pushRow(); i += 2; continue; }
+    if (c === "\n" || c === "\r") { pushRow(); i++; continue; }
+    field += c; i++;
   }
-  out.push(cur);
-  return out;
+  // Trailing record with no final newline (or a lone trailing blank record).
+  if (field !== "" || row.length > 0) pushRow();
+  const nonEmpty = records.filter((r) => !(r.length === 1 && r[0] === ""));
+
+  const [headers, ...dataRows] = nonEmpty;
+  return dataRows.map((values) =>
+    Object.fromEntries(headers.map((h, idx) => [h, values[idx] ?? ""]))
+  );
 }
 
 const rows = parseCsv(readFileSync(csvPath, "utf-8"));

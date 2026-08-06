@@ -125,13 +125,16 @@ def missing_fields_for(row: dict) -> list:
 # a company has reached) lives in the CSV itself, so progress persists run to
 # run without a separate database.
 #
-# Deliberately NOT a "Buy/Sell/Hold" trading-call generator: (a) an AI
-# assistant shouldn't be issuing investment recommendations, hedged or not,
-# and (b) most companies in this dataset are privately held (Patagonia,
-# REI co-op, Arc'teryx, Osprey...) so there's nothing to trade in the first
-# place. Tier 4 instead computes a neutral MOMENTUM label (Positive / Neutral
-# / Negative / No signal) from the accumulated signal log — informational,
-# not a recommendation.
+# Deliberately NOT a "Buy/Sell/Hold" trading-call generator: an AI assistant
+# shouldn't be issuing investment recommendations, hedged or not -- full stop,
+# regardless of what's in this particular dataset. (A weaker secondary
+# argument was made during scoping -- "most of these 50 are privately held" --
+# but several are directly public (Columbia/COLM, YETI/YETI, Garmin/GRMN) or
+# subsidiaries of one, which an independent review correctly called out as
+# overstated. The refusal doesn't depend on that argument; corrected here so
+# it doesn't stand on a shaky premise.) Tier 4 instead computes a neutral
+# MOMENTUM label (Positive / Neutral / Negative / No signal) from the
+# accumulated signal log — informational, not a recommendation.
 
 ENRICH_TIER_FIELDS = {
     2: ["social_links"],
@@ -241,9 +244,19 @@ def enrich_live(rows: list, model: str, sleep_between: float, today: str) -> lis
             continue
 
         if tier == 4:
+            # BUG FIXED (caught by independent review 2026-08-06): prev_log is the whole
+            # previously-joined string, e.g. "[d1] a | [d2] b". Treating it as ONE list
+            # element meant `entries[:3]` never truncated anything -- the log grew
+            # unboundedly every run instead of capping at 3. Split it back into its
+            # individual dated entries before prepending the new one.
             prev_log = (row.get("recent_news") or "").strip()
             new_entry = f"[{today}] {data.get('recent_news', 'NOT FOUND')}"
-            entries = [new_entry] + ([prev_log] if prev_log and prev_log.upper() not in ("", "NOT FOUND") else [])
+            prev_entries = (
+                [e for e in prev_log.split(" | ") if e]
+                if prev_log and prev_log.upper() not in ("", "NOT FOUND")
+                else []
+            )
+            entries = [new_entry] + prev_entries
             row["recent_news"] = " | ".join(entries[:3])  # keep the 3 most recent, oldest drop off
             row["momentum"] = _rollup_momentum(row.get("momentum", ""), data.get("signal", "NEUTRAL"))
         else:

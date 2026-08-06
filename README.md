@@ -115,10 +115,16 @@ described, versus a flat repeat.
 **Deliberately not a "Buy/Sell/Hold" board.** `momentum` is a neutral,
 informational characterization of the latest news item (Positive / Neutral
 / Negative) — not a trading recommendation, and this project won't generate
-one. Two reasons: an AI agent shouldn't be issuing investment advice, hedged
-or not; and most companies in this dataset are privately held (Patagonia,
-REI co-op, Arc'teryx, Osprey, Cotopaxi...) — there'd be nothing to trade on
-for the large majority of rows anyway.
+one. The main reason stands on its own regardless of this dataset: an AI
+agent shouldn't be issuing investment advice, hedged or not. A secondary
+reason — many of these 50 are privately held (Patagonia, REI co-op,
+Arc'teryx, Osprey, Cotopaxi...) so there'd be less to trade on than a
+"Buy/Sell/Hold" framing implies — is weaker than it first sounds: several
+are directly public (Columbia Sportswear/COLM, YETI/YETI, Garmin/GRMN) or
+subsidiaries of a public parent (The North Face, Hoka, Merrell, Salomon,
+Arc'teryx, Black Diamond), and the tier-3 schema below explicitly plans to
+capture parent tickers for exactly that reason. Caught by an independent
+review; corrected here rather than left overstated.
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -146,10 +152,17 @@ scheduled CI run once `ANTHROPIC_API_KEY` is configured as a repo secret).
   spreadsheet that's mostly guesses.
 
 Run against the real dataset in this repo: **50/50 rows, 0 formatting
-issues, 14% flagged as LOW-confidence or not-found** (3 phone numbers, 1
-website, 1 location genuinely could not be verified — see `notes` column;
-one company, "Sonder," could not be confirmed as a real apparel/gear company
-at all and was left blank rather than guessed).
+issues, 10% flagged as LOW-confidence or not-found** (2 phone numbers —
+NEMO Equipment, Salewa — genuinely could not be verified; see the `notes`
+column. "Sonder" was initially left blank on the first pass because the
+closest match found was industry-mismatched — that was a mistake, corrected
+below, not the final state).
+
+*(Note on staleness: an independent review on 2026-08-06 caught this exact
+paragraph still reporting the pre-fix numbers from the very first commit,
+three commits after the Sonder fix actually changed them — a good reminder
+that a builder's own account of its work can go stale even when the work
+itself didn't. Fixed here.)*
 
 ## Deploying for real (Extra/Super-Extra tiers)
 
@@ -216,5 +229,15 @@ reflection/reflection.pdf  the 1-page assignment reflection
 - A few company names in the starter list are inherently ambiguous
   (Garmin, Suunto, Stanley) — the agent was instructed to note the
   ambiguity rather than silently pick one meaning; see the `notes` column.
-- "Sonder" could not be confirmed as an existing apparel/gear company under
-  any close web search — flagged, not guessed.
+- "Sonder" has no exact apparel/gear match — the row reports the nearest
+  real one found (Alpkit's in-house "Sonder" bike sub-brand, UK) with an
+  explicit caveat, rather than either guessing or leaving it blank. See the
+  `notes` column and the reflection PDF for the full story, including the
+  self-correction.
+- `momentum` (tier-4 enrichment) is a neutral characterization of a single
+  recent news item, not investment advice, and several companies in this
+  list (Columbia Sportswear/COLM, YETI/YETI, Garmin/GRMN directly; The North
+  Face, Hoka, Merrell, Salomon, Arc'teryx, Black Diamond via public parent
+  companies) are in fact publicly traded or subsidiaries of one — so "most
+  rows have nothing to trade on" is true of the dataset in aggregate but not
+  a blanket claim about every row.

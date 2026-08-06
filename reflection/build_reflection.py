@@ -8,18 +8,18 @@ from reportlab.lib import colors
 doc = SimpleDocTemplate(
     "reflection.pdf",
     pagesize=letter,
-    topMargin=0.6 * inch,
-    bottomMargin=0.6 * inch,
-    leftMargin=0.7 * inch,
-    rightMargin=0.7 * inch,
+    topMargin=0.45 * inch,
+    bottomMargin=0.45 * inch,
+    leftMargin=0.65 * inch,
+    rightMargin=0.65 * inch,
 )
 
 styles = getSampleStyleSheet()
-title_style = ParagraphStyle("TitleX", parent=styles["Title"], fontSize=16, spaceAfter=2)
-sub_style = ParagraphStyle("Sub", parent=styles["Normal"], fontSize=9, textColor=colors.grey, spaceAfter=10)
-h_style = ParagraphStyle("H", parent=styles["Heading2"], fontSize=11.5, spaceBefore=8, spaceAfter=3, textColor=colors.HexColor("#1f2937"))
-body_style = ParagraphStyle("Body", parent=styles["Normal"], fontSize=9.6, leading=13, alignment=TA_LEFT)
-bullet_style = ParagraphStyle("Bullet", parent=body_style, leftIndent=12, spaceAfter=2)
+title_style = ParagraphStyle("TitleX", parent=styles["Title"], fontSize=14.5, spaceAfter=1)
+sub_style = ParagraphStyle("Sub", parent=styles["Normal"], fontSize=8.5, textColor=colors.grey, spaceAfter=7)
+h_style = ParagraphStyle("H", parent=styles["Heading2"], fontSize=10.5, spaceBefore=5, spaceAfter=2, textColor=colors.HexColor("#1f2937"))
+body_style = ParagraphStyle("Body", parent=styles["Normal"], fontSize=8.8, leading=11.6, alignment=TA_LEFT)
+bullet_style = ParagraphStyle("Bullet", parent=body_style, leftIndent=12, spaceAfter=1.5)
 
 story = []
 story.append(Paragraph("AI Data Augmentor — Assignment Reflection", title_style))
@@ -74,9 +74,9 @@ story.append(ListFlowable([
         "\"Sonder\" bike sub-brand, UK). Lesson for the next version of this agent: \"can't verify a fit\" should "
         "default to reporting the real match with a strong caveat, not to a blank row.", bullet_style)),
     ListItem(Paragraph(
-        "<b>Partial data (5 fields across 4 companies).</b> A few phone numbers and one HQ location could not be "
-        "verified from an authoritative source (e.g. NEMO Equipment's phone, Salewa's phone). Left as NOT FOUND "
-        "with LOW/MEDIUM confidence rather than filled with a plausible number.", bullet_style)),
+        "<b>Partial data (1 field across 2 companies).</b> NEMO Equipment's and Salewa's phone numbers could not "
+        "be verified from an authoritative source. Left as NOT FOUND with LOW confidence rather than filled with "
+        "a plausible number.", bullet_style)),
     ListItem(Paragraph(
         "<b>Result:</b> 50/50 rows processed, 0 formatting issues, 10% of rows flagged LOW-confidence/not-found "
         "(under the 30% QA threshold) — every flagged field is visible in the notes column for a 30-second human "
@@ -92,9 +92,12 @@ story.append(Paragraph(
     "(<code>enrichment_tier</code>) lives in the spreadsheet itself, and each run advances every company one "
     "tier further — contact info, then ownership/trading info, then a rolling recent-news/momentum log that "
     "keeps refreshing rather than sitting idle once reached. Deliberately stopped short of a \"Buy/Sell/Hold\" "
-    "board floated during scoping: an AI agent generating trading calls is a line worth not crossing, and most "
-    "of these 50 companies are privately held anyway, so there'd be nothing to trade on for most rows. "
-    "\"Momentum\" stays a neutral, informational label instead.",
+    "board floated during scoping — an AI agent generating trading calls is a line worth not crossing. An "
+    "independent adversarial review afterward caught two real issues worth naming rather than hiding: a bug "
+    "where the tier-4 news log never actually capped at 3 entries (fixed, verified with a 5-round simulation), "
+    "and an overstated supporting argument for the Buy/Sell/Hold refusal (\"most companies here are private\" — "
+    "true in aggregate, but Columbia, YETI, and Garmin are directly public; corrected in the README/code, "
+    "though the refusal itself didn't depend on that argument being airtight).",
     body_style))
 
 doc.build(story)
