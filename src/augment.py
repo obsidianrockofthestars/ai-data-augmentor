@@ -258,7 +258,7 @@ def enrich_live(rows: list, model: str, sleep_between: float, today: str) -> lis
             )
             entries = [new_entry] + prev_entries
             row["recent_news"] = " | ".join(entries[:3])  # keep the 3 most recent, oldest drop off
-            row["momentum"] = _rollup_momentum(row.get("momentum", ""), data.get("signal", "NEUTRAL"))
+            row["momentum"] = _rollup_momentum(data.get("signal", "NEUTRAL"))
         else:
             for f in ENRICH_TIER_FIELDS[tier]:
                 row[f] = data.get(f, "NOT FOUND")
@@ -269,9 +269,13 @@ def enrich_live(rows: list, model: str, sleep_between: float, today: str) -> lis
     return rows
 
 
-def _rollup_momentum(existing: str, latest_signal: str) -> str:
-    """Neutral, informational rollup — not a trading recommendation. 'No signal' until at
-    least one tier-4 pass has actually happened."""
+def _rollup_momentum(latest_signal: str) -> str:
+    """Map the most recent tier-4 signal to a neutral, informational label
+    (Positive / Neutral / Negative) — never a trading recommendation. Reflects
+    only the latest signal; missing or unrecognized signals read as Neutral.
+    (Docstring corrected 2026-08-08: it previously claimed a 'No signal' state
+    and a rollup over prior history, neither of which was implemented; the
+    unused `existing` param was dropped at the same time.)"""
     latest_signal = (latest_signal or "NEUTRAL").upper()
     label = {"POSITIVE": "Positive", "NEGATIVE": "Negative"}.get(latest_signal, "Neutral")
     return label
@@ -326,13 +330,24 @@ def augment_offline(companies, seed_path: str):
     for company in companies:
         if company in seed:
             results.append(seed[company])
-        else:
-            results.append({
-                "company_name": company,
-                "location": "NOT FOUND", "phone": "NOT FOUND", "website": "NOT FOUND",
-                "confidence": "LOW", "source_url": "NOT FOUND",
-                "notes": "no seed data for this company; run with --live to research it",
-            })
+            continue
+        # BUG FIX (audit 2026-08-08): the research pass sometimes disambiguates a
+        # starter name in the seed, e.g. starter "Stanley" was researched and saved
+        # as "Stanley (Stanley 1913)". Exact-match-only lookup silently degraded
+        # such rows to all-NOT-FOUND on every offline replay. Accept a UNIQUE seed
+        # row matching the rename pattern "<starter name> (<qualifier>)"; if zero
+        # or several seed rows match, keep the honest NOT FOUND fallback rather
+        # than guessing between candidates.
+        renamed = [name for name in seed if name.startswith(company + " (")]
+        if len(renamed) == 1:
+            results.append(seed[renamed[0]])
+            continue
+        results.append({
+            "company_name": company,
+            "location": "NOT FOUND", "phone": "NOT FOUND", "website": "NOT FOUND",
+            "confidence": "LOW", "source_url": "NOT FOUND",
+            "notes": "no seed data for this company; run with --live to research it",
+        })
     return results
 
 
@@ -398,7 +413,33 @@ def main():
     else:
         results = augment_offline(companies, args.seed)
 
-    fieldnames = ["company_name", "location", "phone", "website", "confidence", "source_url", "notes"]
+    # BUG FIX (audit 2026-08-08): this used to write only the 7 base columns, so
+    # every base augmentation run (including the weekly scheduled CI run) stripped
+    # the 9 enrichment columns from the output CSV and reset every company back to
+    # tier 0 -- and the workflow's later --enrich step then restarted from scratch
+    # and the bot committed the regression. The output schema is now always the
+    # full base + enrichment column set, and any enrichment state already present
+    # in the existing output file is merged into the new rows (fill-blanks-only,
+    # keyed by company_name) before writing, so a base re-augmentation can never
+    # destroy enrichment progress.
+    base_fieldnames = ["company_name", "location", "phone", "website", "confidence", "source_url", "notes"]
+    fieldnames = base_fieldnames + [c for c in ENRICH_COLUMNS if c not in base_fieldnames]
+
+    if os.path.exists(args.output):
+        with open(args.output, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            existing = (
+                {r["company_name"]: r for r in reader}
+                if reader.fieldnames and "company_name" in reader.fieldnames
+                else {}
+            )
+        for row in results:
+            prev = existing.get(row.get("company_name"))
+            if prev:
+                for col in ENRICH_COLUMNS:
+                    if not (row.get(col) or "").strip():
+                        row[col] = prev.get(col, "")
+
     with open(args.output, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
