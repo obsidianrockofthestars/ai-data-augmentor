@@ -48,6 +48,15 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Test suite gate
+        # Checked-in unit/regression tests for the QA gate thresholds and the
+        # enrichment-tier logic (incl. the tier-4 rolling-news log cap). Runs
+        # before the augmentor so a logic regression fails the workflow before
+        # any data is produced or committed. No network/API key needed.
+        run: |
+          pip install pytest
+          python -m pytest tests/ -v
+
       - name: Run augmentor
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
