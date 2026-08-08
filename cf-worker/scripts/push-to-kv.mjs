@@ -1,8 +1,9 @@
 // Converts data/augmented-companies.csv to JSON and pushes it into the
 // COMPANY_DATA KV namespace under the key "data", via wrangler. Requires
-// CLOUDFLARE_API_TOKEN (Workers KV: Edit) and CLOUDFLARE_ACCOUNT_ID in the
-// environment, and wrangler.toml's kv_namespaces id filled in (see
-// `npm run kv:create` first).
+// CLOUDFLARE_API_TOKEN (scoped to Workers Scripts:Edit + Workers KV
+// Storage:Edit only, per .env.example — strictly this script uses just the
+// KV half) and CLOUDFLARE_ACCOUNT_ID in the environment, and wrangler.toml's
+// kv_namespaces id filled in (see `npm run kv:create` first).
 //
 // Usage: node scripts/push-to-kv.mjs
 import { execSync } from "node:child_process";

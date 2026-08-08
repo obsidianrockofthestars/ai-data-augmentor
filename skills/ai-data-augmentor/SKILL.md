@@ -47,8 +47,9 @@ document.
   An invented phone number in a business document is a worse failure mode
   than a blank cell.
 - **Loop on weak answers, don't ship them.** Low-confidence or missing
-  required fields get one more targeted retry naming exactly what's still
-  missing, before falling through to an honest NOT FOUND.
+  required fields get up to 2 targeted retries (`--max-retries 2`, the
+  default) naming exactly what's still missing, before falling through to
+  an honest NOT FOUND.
 - **QA is a gate, not a report.** `src/qa.py` returns a real exit code so
   it can block a CI pipeline, not just print a summary nobody reads.
 - **Cite everything.** Every row carries the URL the answer came from, so a

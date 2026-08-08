@@ -39,14 +39,16 @@ story.append(Paragraph(
     "<b>Git/GitHub:</b> repo initialized and committed locally with git; pushed to GitHub as the required submission link, "
     "with a GitHub Actions workflow running the pipeline on every push/PR. "
     "<b>Bonus-tier stack:</b> Cloudflare Workers (serverless compute) + Workers KV (NoSQL-shaped store) + Cloudflare's "
-    "edge network (CDN), provisioned with Terraform, chosen over AWS/Azure to avoid handing an AI session live cloud "
-    "account credentials for a bonus tier, while staying genuinely live and zero-cost on the free tier.",
+    "edge network (CDN). The live deployment was provisioned directly with wrangler (<code>wrangler deploy</code> + a KV "
+    "push script); the Terraform in <code>infra/</code> documents the same stack as illustrative IaC — validated with "
+    "<code>terraform validate</code>, never applied. Cloudflare was chosen over AWS/Azure to avoid handing an AI session "
+    "live cloud account credentials for a bonus tier, while staying genuinely live and zero-cost on the free tier.",
     body_style))
 
 story.append(Paragraph("Execution Strategy", h_style))
 story.append(Paragraph(
     "The research pass that actually populated the spreadsheet ran as five parallel search agents (10 companies each), "
-    "each instructed to cite a source URL per field and answer \"NOT FOUND\" rather than invent a plausible-sounding "
+    "each instructed to cite the source URL relied on per row and answer \"NOT FOUND\" rather than invent a plausible-sounding "
     "answer — this is the highest-volume, most parallelizable part of the job, so it ran as batched subagent work "
     "rather than one long sequential pass. That same behavior is codified into the reusable script, "
     "<code>src/augment.py</code>: it calls the Anthropic API with the web_search tool, forces every answer through a "
@@ -78,9 +80,10 @@ story.append(ListFlowable([
         "be verified from an authoritative source. Left as NOT FOUND with LOW confidence rather than filled with "
         "a plausible number.", bullet_style)),
     ListItem(Paragraph(
-        "<b>Result:</b> 50/50 rows processed, 0 formatting issues, 10% of rows flagged LOW-confidence/not-found "
-        "(under the 30% QA threshold) — every flagged field is visible in the notes column for a 30-second human "
-        "review rather than buried.", bullet_style)),
+        "<b>Result:</b> 50/50 rows processed, 0 formatting issues, 5 LOW-confidence/not-found flags across 4 of the "
+        "50 rows (8% of rows; qa.py's printed summary reports 10% because its metric counts flags, not rows — one row "
+        "carries two) — well under the 30% QA threshold, and every flagged field is visible in the notes column for a "
+        "30-second human review rather than buried.", bullet_style)),
 ], bulletType="bullet", start="circle"))
 
 story.append(Paragraph("Post-Submission: Acting on Class Feedback", h_style))

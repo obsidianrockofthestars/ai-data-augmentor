@@ -23,9 +23,9 @@ Deployed and serving real data: **https://ai-data-augmentor.dylanleeson.workers.
 Deployed via `wrangler deploy` + `npm run kv:push` on 2026-08-05, KV namespace
 id `04085da793dd437fb4b7bfc5feba0e74`. `infra/` still documents the same
 setup as Terraform for reproducibility, but the live resources above were
-provisioned directly with wrangler — if you later run `terraform apply`
-against this account, either `terraform import` the existing KV namespace/
-Worker first or expect it to try to create a second copy.
+provisioned directly with wrangler — see "A note on `infra/`" under
+"Deploying for real" below before considering `terraform apply` against
+this account.
 
 ### A scoping note on the Extra/Super-Extra tiers
 
@@ -107,10 +107,14 @@ progress persists across runs without a separate database):
 | 3 | trading/ownership info | `is_public`, `stock_ticker`, `parent_company`, `employee_estimate` |
 | 4 | signal log (repeats every run) | `recent_news` (rolling, most-recent-3 log), `momentum` |
 
-Each scheduled run advances every company to its next tier; once a company
-reaches tier 4, subsequent runs keep refreshing the news/momentum log rather
-than sitting idle — that's the recursive, accumulating behavior Jeremy
-described, versus a flat repeat.
+Each `--enrich --live` run — locally, or the weekly scheduled CI run *only
+once* `ANTHROPIC_API_KEY` is configured as a repo secret — advances every
+company to its next tier, preserving all previously-earned enrichment
+columns; once a company reaches tier 4, subsequent runs keep refreshing the
+news/momentum log rather than sitting idle — that's the recursive,
+accumulating behavior Jeremy described, versus a flat repeat. A scheduled
+run without the secret replays the seed data offline (losslessly —
+enrichment state is untouched) and commits nothing.
 
 **Deliberately not a "Buy/Sell/Hold" board.** `momentum` is a neutral,
 informational characterization of the latest news item (Positive / Neutral
@@ -134,8 +138,9 @@ python src/augment.py --enrich --live --data data/augmented-companies.csv
 Tier 2 (contact info) is already seeded for all 50 companies in this repo —
 real, source-checked research (`data/research/tier2-social-links.json`,
 `scripts/seed_tier2_enrichment.py`), not simulated. Tiers 3-4 advance on the
-next `--enrich --live` run (locally, or automatically on the weekly
-scheduled CI run once `ANTHROPIC_API_KEY` is configured as a repo secret).
+next `--enrich --live` run — locally, or on the weekly scheduled CI run, but
+only once `ANTHROPIC_API_KEY` is configured as a repo secret; a scheduled
+run without it stays offline and leaves the dataset exactly as committed.
 
 ## Quality assurance / hallucination mitigation
 
@@ -152,11 +157,14 @@ scheduled CI run once `ANTHROPIC_API_KEY` is configured as a repo secret).
   spreadsheet that's mostly guesses.
 
 Run against the real dataset in this repo: **50/50 rows, 0 formatting
-issues, 10% flagged as LOW-confidence or not-found** (2 phone numbers —
-NEMO Equipment, Salewa — genuinely could not be verified; see the `notes`
-column. "Sonder" was initially left blank on the first pass because the
-closest match found was industry-mismatched — that was a mistake, corrected
-below, not the final state).
+issues, 5 flags across 4 distinct rows (8% of rows)** — 3 LOW-confidence
+rows (NEMO Equipment, Mountain Equipment, Sonder) plus 2 phone numbers that
+genuinely could not be verified (Salewa, and NEMO Equipment again — that
+row carries both flags); see the `notes` column. `qa.py`'s printed summary
+reports this as 10% because its metric counts flags, not distinct rows.
+("Sonder" was initially left blank on the first pass because the closest
+match found was industry-mismatched — that was a mistake, corrected below,
+not the final state.)
 
 *(Note on staleness: an independent review on 2026-08-06 caught this exact
 paragraph still reporting the pre-fix numbers from the very first commit,
@@ -182,13 +190,26 @@ npm run kv:push                    # push data/augmented-companies.csv into KV a
 npm run deploy                     # deploys the Worker to https://ai-data-augmentor.<your-subdomain>.workers.dev
 ```
 
-Or via Terraform, from `infra/`:
+**A note on `infra/`:** the Terraform in `infra/` is **illustrative IaC,
+not the source of truth**. Production (the Worker and KV namespace) was
+provisioned directly with **wrangler** (`wrangler deploy` + `npm run
+kv:create` / `kv:push`); the Terraform config has only ever been run through
+`terraform validate` and holds no state. As written it would also not deploy
+correctly — it uploads raw TypeScript source, where wrangler bundles to
+JavaScript first. Do **not** run `terraform apply` as-is: with no state it
+would try to create a duplicate namespace and a broken worker. To make
+`infra/` authoritative: fix the KV namespace title to match the live one,
+add `compatibility_date = "2025-01-01"`, use
+`lifecycle { ignore_changes = [content] }` so wrangler stays the deploy
+tool, then `terraform import` the existing namespace and Worker and confirm
+`terraform plan` is clean and non-destructive before any apply.
 
-```bash
-terraform init
-terraform plan  -var="cloudflare_api_token=..." -var="cloudflare_account_id=..."
-terraform apply -var="cloudflare_api_token=..." -var="cloudflare_account_id=..."
-```
+**Scaling note (KV layout):** the whole dataset lives as one JSON document
+under the single KV key `data` — at ~50 rows, one document is simpler and
+cheaper than one key per row. If this ever needs to scale past a few
+thousand rows, switch to one KV key per company (e.g. `company:<name>`) and
+have the Worker read keys by prefix instead of parsing one blob. (This is
+the note `cf-worker/wrangler.toml` points at.)
 
 Use an API token scoped to **Workers Scripts:Edit** + **Workers KV
 Storage:Edit** only — never a Global API Key. See `.env.example`.
@@ -211,6 +232,7 @@ data/research/           source-checked research backing seeded enrichment tiers
 src/augment.py          the agent (grounded lookup + retry loop + --enrich progressive loop)
 src/qa.py               the QA gate (library + CLI)
 scripts/build_xlsx.py    rebuilds the formatted xlsx from the CSV
+scripts/build_augmented_from_research.py  one-time loader that wrote the seed dataset from the 2026-08-05 research pass
 scripts/seed_tier2_enrichment.py  one-time seed for tier-2 (contact info)
 ui/index.html           local filterable/sortable review UI
 cf-worker/               Cloudflare Worker (serverless + KV + edge/CDN)
@@ -218,6 +240,7 @@ infra/                   Terraform (Cloudflare provider) for the above
 skills/ai-data-augmentor/  this pipeline packaged as a reusable Claude Skill
 .github/workflows/       CI/CD pipeline (base research + progressive enrichment loop)
 reflection/reflection.pdf  the 1-page assignment reflection
+reflection/build_reflection.py  source that generates reflection.pdf (edit this, then rebuild)
 ```
 
 ## Known limitations / honest caveats
