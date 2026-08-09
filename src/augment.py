@@ -201,20 +201,54 @@ def _next_tier(current_tier: int) -> int:
     return 4
 
 
+ENRICH_SYSTEM = (
+    "You are a careful business researcher. Only report what you can verify from "
+    "a web search result. Report 'NOT FOUND'/'UNKNOWN' rather than guessing. This "
+    "data is for an informational company directory, never for issuing trading or "
+    "investment recommendations."
+)
+
+
 def call_enrich_agent(client, model: str, company_name: str, tier: int) -> dict:
+    # BUG FIXED (exposed by the FIRST real tier-3 run, 2026-08-09): this used to force
+    # tool_choice to the report tool in a single call. A forced tool_choice makes the
+    # model's first output the report itself -- so the web_search tool sitting right
+    # next to it could never run. Combined with the "only report what you can verify
+    # from a web search result" system prompt, the model correctly answered UNKNOWN
+    # for 42/50 companies (including publicly-traded Yeti). The seeded tier-2 data
+    # was researched by real subagents, so this never showed until tier 3 went live.
+    # Fix: call 1 lets the model search (tool_choice auto); if it reports during that
+    # call we're done, otherwise call 2 forces the report tool now that the search
+    # results are in the conversation.
     schema = ENRICH_TOOL_SCHEMAS[tier]
-    message = client.messages.create(
+    prompt = ENRICH_PROMPTS[tier].format(company=company_name)
+    tools = [{"type": "web_search_20250305", "name": "web_search"}, schema]
+
+    first = client.messages.create(
+        model=model,
+        max_tokens=2048,
+        system=ENRICH_SYSTEM,
+        tools=tools,
+        tool_choice={"type": "auto"},
+        messages=[{"role": "user", "content": prompt}],
+    )
+    for block in first.content:
+        if getattr(block, "type", None) == "tool_use" and block.name == schema["name"]:
+            return block.input
+
+    second = client.messages.create(
         model=model,
         max_tokens=1024,
-        system="You are a careful business researcher. Only report what you can verify from "
-               "a web search result. Report 'NOT FOUND'/'UNKNOWN' rather than guessing. This "
-               "data is for an informational company directory, never for issuing trading or "
-               "investment recommendations.",
-        tools=[{"type": "web_search_20250305", "name": "web_search"}, schema],
+        system=ENRICH_SYSTEM,
+        tools=tools,
         tool_choice={"type": "tool", "name": schema["name"]},
-        messages=[{"role": "user", "content": ENRICH_PROMPTS[tier].format(company=company_name)}],
+        messages=[
+            {"role": "user", "content": prompt},
+            {"role": "assistant", "content": first.content},
+            {"role": "user", "content": f"Now report your findings using the {schema['name']} tool."},
+        ],
     )
-    for block in message.content:
+    for block in second.content:
         if getattr(block, "type", None) == "tool_use" and block.name == schema["name"]:
             return block.input
     raise RuntimeError(f"No {schema['name']} tool call in response for {company_name}")

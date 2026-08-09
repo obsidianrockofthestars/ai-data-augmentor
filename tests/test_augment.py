@@ -83,11 +83,22 @@ def make_fake_anthropic(news_text_fn=None, fail_for=frozenset()):
     news_text_fn(company, call_index) -> the recent_news string for a tier-4 call.
     fail_for: company names whose calls raise (simulates a per-company API failure).
     """
-    state = {"tier4_calls": 0, "created_with_key": None}
+    state = {"tier4_calls": 0, "created_with_key": None, "tool_choice_sequence": []}
 
     class FakeMessages:
         def create(self, *, model, max_tokens, system, tools, tool_choice, messages):
-            tool_name = tool_choice["name"]
+            # Model the real two-call protocol (bug fix 2026-08-09): call 1 must be
+            # tool_choice auto WITH web_search available (so the model can actually
+            # search); call 2, if needed, forces the report tool. The fake answers
+            # on the auto call, exercising the happy path.
+            state["tool_choice_sequence"].append(tool_choice.get("type"))
+            assert any(t.get("type") == "web_search_20250305" for t in tools), (
+                "web_search tool must be offered on every enrichment call"
+            )
+            if tool_choice.get("type") == "auto":
+                tool_name = next(t["name"] for t in tools if t.get("type") != "web_search_20250305")
+            else:
+                tool_name = tool_choice["name"]
             prompt = messages[0]["content"]
             for company in fail_for:
                 if company in prompt:
@@ -439,3 +450,53 @@ def test_seed_enrichment_values_survive_offline_replay_roundtrip(tmp_path):
     assert fieldnames == FULL_FIELDS
     assert rows[0]["enrichment_tier"] == "3"
     assert rows[0]["stock_ticker"] == "ACME"
+
+
+# ---------------------------------------------------------------------------
+# call_enrich_agent: the search-starvation regression (found in the first real
+# tier-3 run, 2026-08-09). A forced tool_choice on the first call meant the
+# web_search tool could never run, so the model reported UNKNOWN for 42/50
+# companies. The first call must be tool_choice auto; forcing is only allowed
+# as the SECOND call, after the model has had the chance to search.
+# ---------------------------------------------------------------------------
+
+def test_enrich_first_call_is_auto_so_search_can_run(fake_api):
+    module = fake_api()
+    rows = [{"company_name": "Acme Outdoor Co"}]
+    enrich_live(rows, "test-model", 0.0, "2026-08-01")
+    assert module._state["tool_choice_sequence"][0] == "auto"
+    assert "tool" not in module._state["tool_choice_sequence"][:1]
+
+
+def test_enrich_falls_back_to_forced_report_when_auto_call_returns_no_report(fake_api, monkeypatch):
+    """If the model spends call 1 searching/answering in text, call 2 must force
+    the report tool and the parsed result must come from that second call."""
+    module = fake_api()
+    real_create = module.Anthropic(api_key="x").messages.create
+    calls = {"n": 0}
+
+    class TwoStepMessages:
+        def create(self, *, model, max_tokens, system, tools, tool_choice, messages):
+            calls["n"] += 1
+            if tool_choice.get("type") == "auto":
+                # simulate: model searched and answered in prose, no report tool call
+                block = FakeBlock("web_search", {})
+                block.type = "server_tool_use"
+                return FakeMessage([block])
+            assert tool_choice == {"type": "tool", "name": "report_contact_enrichment"}
+            assert len(messages) == 3  # prompt, assistant search turn, forcing nudge
+            return real_create(
+                model=model, max_tokens=max_tokens, system=system, tools=tools,
+                tool_choice=tool_choice, messages=[messages[0]],
+            )
+
+    module.Anthropic.messages_override = TwoStepMessages()
+    monkeypatch.setattr(
+        module.Anthropic, "__init__",
+        lambda self, api_key=None: setattr(self, "messages", TwoStepMessages()),
+    )
+    rows = [{"company_name": "Acme Outdoor Co"}]
+    enrich_live(rows, "test-model", 0.0, "2026-08-01")
+    assert calls["n"] == 2
+    assert rows[0]["enrichment_tier"] == "2"
+    assert rows[0]["social_links"].startswith("LinkedIn:")
