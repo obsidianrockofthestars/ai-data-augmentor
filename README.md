@@ -20,7 +20,8 @@ loudly on hallucination risk.
 
 Deployed and serving real data: **https://ai-data-augmentor.dylanleeson.workers.dev**
 (HTML table at `/`, JSON at `/api/companies`, health check at `/api/health`).
-Deployed via `wrangler deploy` + `npm run kv:push` on 2026-08-05, KV namespace
+Deployed via `wrangler deploy` + `npm run kv:push` on 2026-08-05 (data last
+refreshed 2026-08-09 with the live tier-3/4 enrichment), KV namespace
 id `04085da793dd437fb4b7bfc5feba0e74`. `infra/` still documents the same
 setup as Terraform for reproducibility, but the live resources above were
 provisioned directly with wrangler — see "A note on `infra/`" under
@@ -135,12 +136,17 @@ export ANTHROPIC_API_KEY=sk-ant-...
 python src/augment.py --enrich --live --data data/augmented-companies.csv
 ```
 
-Tier 2 (contact info) is already seeded for all 50 companies in this repo —
-real, source-checked research (`data/research/tier2-social-links.json`,
-`scripts/seed_tier2_enrichment.py`), not simulated. Tiers 3-4 advance on the
-next `--enrich --live` run — locally, or on the weekly scheduled CI run, but
-only once `ANTHROPIC_API_KEY` is configured as a repo secret; a scheduled
-run without it stays offline and leaves the dataset exactly as committed.
+Tier 2 (contact info) was seeded for all 50 companies from real,
+source-checked research (`data/research/tier2-social-links.json`,
+`scripts/seed_tier2_enrichment.py`), not simulated. Tiers 3-4 have now
+**run live for real** (2026-08-09): the committed dataset carries 15
+companies at tier 3 and 35 at tier 4, all researched with grounded web
+search (the first live run exposed and fixed a bug that had silently
+prevented the search tool from ever firing — see the commit history).
+Later `--enrich --live` runs advance each company from wherever it stands —
+locally, or on the weekly scheduled CI run, but only once
+`ANTHROPIC_API_KEY` is configured as a repo secret; a scheduled run without
+it stays offline and leaves the dataset exactly as committed.
 
 ## Quality assurance / hallucination mitigation
 
