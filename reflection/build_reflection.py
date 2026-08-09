@@ -15,15 +15,20 @@ doc = SimpleDocTemplate(
 )
 
 styles = getSampleStyleSheet()
-title_style = ParagraphStyle("TitleX", parent=styles["Title"], fontSize=14.5, spaceAfter=1)
+title_style = ParagraphStyle("TitleX", parent=styles["Title"], fontSize=13.5, spaceAfter=1)
 sub_style = ParagraphStyle("Sub", parent=styles["Normal"], fontSize=8.5, textColor=colors.grey, spaceAfter=7)
 h_style = ParagraphStyle("H", parent=styles["Heading2"], fontSize=10, spaceBefore=4, spaceAfter=1.5, textColor=colors.HexColor("#1f2937"))
-body_style = ParagraphStyle("Body", parent=styles["Normal"], fontSize=8.4, leading=10.7, alignment=TA_LEFT)
-bullet_style = ParagraphStyle("Bullet", parent=body_style, leftIndent=12, spaceAfter=1.5)
+body_style = ParagraphStyle("Body", parent=styles["Normal"], fontSize=8.3, leading=10.3, alignment=TA_LEFT)
+bullet_style = ParagraphStyle("Bullet", parent=body_style, leftIndent=12, spaceAfter=1)
 
 story = []
 story.append(Paragraph("AI Data Augmentor — Assignment Reflection", title_style))
-story.append(Paragraph("Dylan Leeson · CAIO1 Assignment #3 · Claude (Anthropic), via Claude Cowork", sub_style))
+story.append(Paragraph(
+    "Dylan Leeson · CAIO1 Assignment #3 · Claude (Anthropic), via Claude Cowork · "
+    'Repo: <link href="https://github.com/obsidianrockofthestars/ai-data-augmentor" color="blue">'
+    "github.com/obsidianrockofthestars/ai-data-augmentor</link> · "
+    'Live: <link href="https://ai-data-augmentor.dylanleeson.workers.dev" color="blue">'
+    "ai-data-augmentor.dylanleeson.workers.dev</link>", sub_style))
 
 story.append(Paragraph("Objective", h_style))
 story.append(Paragraph(
@@ -36,7 +41,9 @@ story.append(Paragraph("Tool Stack", h_style))
 story.append(Paragraph(
     "<b>Vibe coding account:</b> Claude, via Claude Cowork (Anthropic's agentic dev environment), as recommended. "
     "<b>Language/runtime:</b> Python 3.11 (agent + QA gate), TypeScript (Cloudflare Worker). "
-    "<b>Git/GitHub:</b> repo initialized and committed locally with git; pushed to GitHub as the required submission link, "
+    "<b>Git/GitHub:</b> repo initialized and committed locally with git; pushed to "
+    '<link href="https://github.com/obsidianrockofthestars/ai-data-augmentor" color="blue">'
+    "github.com/obsidianrockofthestars/ai-data-augmentor</link> (the required submission link), "
     "with a GitHub Actions workflow running the pipeline on every push/PR. "
     "<b>Bonus-tier stack:</b> Cloudflare Workers (serverless compute) + Workers KV (NoSQL-shaped store) + Cloudflare's "
     "edge network (CDN). The live deployment was provisioned directly with wrangler (<code>wrangler deploy</code> + a KV "
