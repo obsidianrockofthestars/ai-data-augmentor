@@ -8,8 +8,8 @@ from reportlab.lib import colors
 doc = SimpleDocTemplate(
     "reflection.pdf",
     pagesize=letter,
-    topMargin=0.45 * inch,
-    bottomMargin=0.45 * inch,
+    topMargin=0.38 * inch,
+    bottomMargin=0.38 * inch,
     leftMargin=0.65 * inch,
     rightMargin=0.65 * inch,
 )
@@ -17,8 +17,8 @@ doc = SimpleDocTemplate(
 styles = getSampleStyleSheet()
 title_style = ParagraphStyle("TitleX", parent=styles["Title"], fontSize=14.5, spaceAfter=1)
 sub_style = ParagraphStyle("Sub", parent=styles["Normal"], fontSize=8.5, textColor=colors.grey, spaceAfter=7)
-h_style = ParagraphStyle("H", parent=styles["Heading2"], fontSize=10.5, spaceBefore=5, spaceAfter=2, textColor=colors.HexColor("#1f2937"))
-body_style = ParagraphStyle("Body", parent=styles["Normal"], fontSize=8.8, leading=11.6, alignment=TA_LEFT)
+h_style = ParagraphStyle("H", parent=styles["Heading2"], fontSize=10, spaceBefore=4, spaceAfter=1.5, textColor=colors.HexColor("#1f2937"))
+body_style = ParagraphStyle("Body", parent=styles["Normal"], fontSize=8.4, leading=10.7, alignment=TA_LEFT)
 bullet_style = ParagraphStyle("Bullet", parent=body_style, leftIndent=12, spaceAfter=1.5)
 
 story = []
@@ -67,14 +67,22 @@ story.append(ListFlowable([
         "each shows up in the notes column instead of a confident wrong answer.", bullet_style)),
     ListItem(Paragraph(
         "<b>A real self-correction worth naming.</b> The first pass on \"Sonder\" found a real company (Sonder "
-        "Holdings Inc., a hospitality/short-term-rental business) but rejected it as an industry mismatch and left "
-        "the row blank — technically not a hallucination, but the wrong call: it hid a real, easily-Googled company "
-        "instead of surfacing it with a caveat. Caught in review, re-researched, and corrected: the row now reports "
-        "Sonder Holdings Inc.'s last-known contact info with an explicit flag that the company is now defunct "
-        "(Marriott ended their partnership Nov 2025, Sonder filed bankruptcy days later, the brand/domain were "
-        "resold in 2026) and a note pointing to the nearest real outdoor-gear match instead (Alpkit's in-house "
-        "\"Sonder\" bike sub-brand, UK). Lesson for the next version of this agent: \"can't verify a fit\" should "
-        "default to reporting the real match with a strong caveat, not to a blank row.", bullet_style)),
+        "Holdings Inc.) but rejected it as an industry mismatch and left the row blank — not a hallucination, but "
+        "the wrong call: it hid a real, easily-Googled company instead of surfacing it with a caveat. Caught in "
+        "review and corrected: the row now reports Sonder Holdings' last-known contact info flagged as defunct "
+        "(bankruptcy, Nov 2025), plus a pointer to the nearest real gear-brand match (Alpkit's \"Sonder\" line). "
+        "Lesson: \"can't verify a fit\" should default to a caveated real answer, not a blank row.", bullet_style)),
+    ListItem(Paragraph(
+        "<b>The subtlest failure was structural, not textual.</b> The enrichment agent's API call forced the model "
+        "to answer via the structured report tool on its first output — which meant the web-search tool it was also "
+        "given could never actually run. Obeying its \"only report what search verifies\" instruction, the model "
+        "answered UNKNOWN for 42/50 companies: a pipeline that <i>looked</i> grounded but structurally could not "
+        "ground itself, with output indistinguishable from honest conservatism. It was caught only by executing the "
+        "loop live and checking results against known facts (publicly-traded Yeti came back UNKNOWN). Fixed with a "
+        "two-call protocol — search first, then force the report — and pinned with regression tests; the same "
+        "before/after rows went from 42 UNKNOWN to correctly mapping 23 subsidiaries to their parents. The takeaway "
+        "for managing AI error: hallucination control is architecture, not just prompts, and the only test that "
+        "counts is running the real thing and reading its output.", bullet_style)),
     ListItem(Paragraph(
         "<b>Partial data (1 field across 2 companies).</b> NEMO Equipment's and Salewa's phone numbers could not "
         "be verified from an authoritative source. Left as NOT FOUND with LOW confidence rather than filled with "
@@ -100,7 +108,10 @@ story.append(Paragraph(
     "where the tier-4 news log never actually capped at 3 entries (fixed, verified with a 5-round simulation), "
     "and an overstated supporting argument for the Buy/Sell/Hold refusal (\"most companies here are private\" — "
     "true in aggregate, but Columbia, YETI, and Garmin are directly public; corrected in the README/code, "
-    "though the refusal itself didn't depend on that argument being airtight).",
+    "though the refusal itself didn't depend on that argument being airtight). The enrichment ladder has since "
+    "run live end-to-end — 15 companies at tier 3, 35 at tier 4, served from the edge deployment and verified by "
+    "reading the live API output (which caught, and fixed, a stale deploy the same day) — and the pipeline's "
+    "QA thresholds, tier logic, and both bugs above are now pinned by a 51-test pytest suite gating every CI run.",
     body_style))
 
 doc.build(story)
